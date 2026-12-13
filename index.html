@@ -51,15 +51,18 @@
   <link rel="icon" type="image/png" sizes="48x48" href="Logo/icon-48.png" />
   <link rel="apple-touch-icon" sizes="256x256" href="Logo/icon-256.png" />
 
-  <title>Screen Monk — A quiet record of your hours.</title>
-  <meta name="description" content="Screen Monk watches the time your screen takes, remembers it privately on your own machine, and never asks you to feel bad about any of it. For Windows." />
-  <meta name="author" content="Screen Monk" />
+  <title>Screen Monk — Local-First Screen Time &amp; Digital Wellbeing for Windows</title>
+  <meta name="description" content="Screen Monk is a privacy-first screen-time and digital wellbeing desktop application for Windows. Track app usage, focus sessions, and daily hours locally in your own Vault." />
+  <meta name="author" content="Srinivas Jangiti" />
+  <link rel="canonical" href="https://screenmonk.srinivasjangiti.in/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Screen Monk" />
-  <meta property="og:description" content="A quiet record of your hours. Private, local, unhurried. For Windows." />
-  <meta property="og:image" content="Images/1.jpg" />
+  <meta property="og:site_name" content="Screen Monk" />
+  <meta property="og:title" content="Screen Monk — A quiet record of your hours." />
+  <meta property="og:description" content="Screen Monk is a local-first screen-time and digital wellbeing application for Windows. Private, unhurried, stored in your own Vault." />
+  <meta property="og:url" content="https://screenmonk.srinivasjangiti.in/" />
+  <meta property="og:image" content="https://screenmonk.srinivasjangiti.in/Images/1.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -203,8 +206,9 @@
     <!-- I — THE PEAK -->
     <section class="scene" id="scene-1" data-scene="peak" aria-label="The Peak">
       <div class="scene__content scene__content--center">
+        <p class="scene__eyebrow" data-reveal="eyebrow">Screen Monk &middot; Local-First Screen Time for Windows</p>
         <h1 class="display" data-reveal="display">Somewhere, someone is not<br>looking at their screen.</h1>
-        <p class="lede" data-reveal="lede">He sits where the air is thin and the signal does not reach, and watches the valley of lit screens below. He asks nothing of it. He is only here.</p>
+        <p class="lede" data-reveal="lede">Screen Monk sits quietly on your Windows desktop to keep an honest, private record of your hours &mdash; stored locally on your own machine, without noise or judgment.</p>
       </div>
     </section>
 
@@ -242,15 +246,15 @@
     <!-- VI — THE VAULT -->
     <section class="scene" id="scene-6" data-scene="vault" aria-label="The Vault">
       <div class="scene__content scene__content--center">
-        <h2 class="display" data-reveal="display">Nothing leaves this cave.</h2>
-        <p class="lede" data-reveal="lede">Not your name. Not your hours. Not a single byte. What enters stays, sealed in the stone of your own machine &mdash; where no company and no cloud can reach.</p>
+        <h2 class="display" data-reveal="display">Your hours stay in this cave.</h2>
+        <p class="lede" data-reveal="lede">Your apps, your window titles, and your daily hours remain sealed in a local Vault on your own machine &mdash; never synced to any cloud or analytics server.</p>
 
-        <ul class="counter" id="counter" aria-label="A count of what Screen Monk has sent, received, and shared with anyone outside this machine — all zero, always.">
-          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">bytes sent</span></li>
+        <ul class="counter" id="counter" aria-label="A count of the screen-time and activity records Screen Monk uploads, tracks remotely, or shares with third parties — always zero.">
+          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">hours uploaded</span></li>
           <li><span class="counter__sep" aria-hidden="true">/</span></li>
-          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">bytes received</span></li>
+          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">usage trackers</span></li>
           <li><span class="counter__sep" aria-hidden="true">/</span></li>
-          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">who know you</span></li>
+          <li><span class="counter__n" data-count="0">0</span><span class="counter__u">hours shared</span></li>
         </ul>
       </div>
     </section>
@@ -260,7 +264,7 @@
       <div class="scene__content scene__content--top">
         <div class="scene__col scene__col--text">
           <h2 class="display display--warm" data-reveal="display">Take a small piece of stillness,<br>home with you.</h2>
-          <p class="lede lede--warm" data-reveal="lede">Screen Monk lives quietly in the corner of your machine, keeping your hours the way the mountain keeps the snow. For Windows. Nothing more is required of you than to let it sit.</p>
+          <p class="lede lede--warm" data-reveal="lede">Screen Monk lives quietly in the corner of your Windows machine, tracking your screen time and focus locally in your own Vault.</p>
 
           <div class="cta" id="cta">
             <a class="cta__btn cta__btn--primary" id="ctaInstaller" href="https://apps.microsoft.com/detail/9p0zb405dsfr?hl=en-GB&gl=IN" target="_blank" rel="noopener noreferrer" data-ready="true">
@@ -310,9 +314,11 @@
           <a href="tel:+918767505121">+91 8767505121</a>
         </p>
 
-        <p class="credits-phase__legal">
-          <a href="privacy-policy.html">Privacy Policy</a>
-        </p>
+        <nav class="credits-phase__legal" aria-label="Legal">
+          <a href="/privacy">Privacy Policy</a>
+          <span class="credits-phase__legal-sep" aria-hidden="true">&middot;</span>
+          <a href="/terms">Terms of Service</a>
+        </nav>
 
       </div>
     </section>

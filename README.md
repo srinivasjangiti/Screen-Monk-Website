@@ -53,16 +53,15 @@ Website/
     ├── 5.jpg  →  V    · The Bowl       (focus mode — strike to begin)
     ├── 6.jpg  →  VI   · The Vault      (privacy — nothing leaves the cave)
     └── 7.jpg  →  VII  · The Return     (the only warmth — download CTA)
-├── sign-in.html        # Desktop-app auth handoff: mounts Clerk, redirects to screen-monk:// deep link
+├── privacy.html        # Public Privacy Policy (/privacy)
+├── terms.html          # Public Terms of Service (/terms)
 └── js/
-    ├── sign-in.js      # Strict state + redirect_uri validation; mounts Clerk widget; hands JWT to the app
     ├── snow.js         # Two-layer canvas snowfall; melts away on the warm section
     ├── scene.js        # Scroll master: parallax, cross-dissolve, reveals, warmth
-    ├── audio.js        # Background music (MP3): play/pause + autoplay fallback
     ├── focus.js        # The Bowl's 25-min focus veil + countdown (Esc to return)
     ├── vault.js        # The privacy counter (stays zero; pulses to feel alive)
     ├── download.js     # Microsoft Store routing + platform messaging
-    └── main.js         # Boot sequence, preloader, reduced-motion, a11y (music lives in audio.js)
+    └── main.js         # Boot sequence, preloader, reduced-motion, a11y
 
 ---
 
@@ -187,33 +186,13 @@ No emoji. No gradients-on-blobs. Restraint is a design decision, not a gap.
 
 ---
 
-## Sign-in (desktop-app handoff)
-
-`sign-in.html` is a single-purpose page. The desktop app opens it with
-`?state=<csrf>&redirect_uri=screen-monk://auth-callback` when the user needs
-to authenticate, the website mounts the Clerk sign-in widget, and on
-success the page redirects to the deep link with the session JWT appended
-so the desktop app can verify and store it.
-
-The website itself has no authenticated areas — this page exists only to
-hand the token to the app. There is no "Sign in" link on the main page.
-
-The publishable key is the single source of truth for Clerk config (in the
-`<meta name="clerk-publishable-key">` tag in `sign-in.html`). The Clerk JS
-script URL is derived from it at load time, so a hostname mismatch is
-impossible by construction.
-
----
-
 ## Security & deployment hygiene
 
 The site ships with security headers as `<meta http-equiv>` tags in
-`index.html` and `sign-in.html` (CSP, X-Content-Type-Options,
-Referrer-Policy, Permissions-Policy). These are a second layer — the host
-should also set the equivalent HTTP response headers
-(`Content-Security-Policy`, `X-Content-Type-Options: nosniff`,
-`Strict-Transport-Security`, etc.) for full coverage, since meta tags are
-not honored uniformly.
+`index.html`, `privacy.html`, and `terms.html` (CSP, X-Content-Type-Options,
+Referrer-Policy, Permissions-Policy), paired with HTTP response headers and
+clean-URL redirects (`/privacy`, `/terms`, and legacy `/privacy-policy` &
+`/sign-in` redirects) in `vercel.json`.
 
 When deploying, **do not upload these folders to production**:
 

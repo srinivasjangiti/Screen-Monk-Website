@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <meta name="color-scheme" content="dark" />
+
+  <!--
+    Defense-in-depth header posture. The Terms of Service page is
+    fully static and does not load any scripts, requires no
+    authentication, and remains readable with JavaScript disabled.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com data:;
+    img-src 'self' data:;
+    media-src 'self';
+    connect-src 'self';
+    base-uri 'self';
+    form-action 'self';
+    object-src 'none';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="Permissions-Policy" content="
+    camera=(),
+    microphone=(),
+    geolocation=(),
+    payment=(),
+    usb=(),
+    magnetometer=(),
+    accelerometer=(),
+    gyroscope=(),
+    interest-cohort=();" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' fill='%2305080f'/><path d='M24 8 C 30 18, 34 24, 34 31 a10 10 0 0 1 -20 0 C 14 24, 18 18, 24 8 Z' fill='none' stroke='%23c9d6e3' stroke-width='1.4' stroke-linecap='round'/><circle cx='24' cy='31' r='2.2' fill='%23c9d6e3'/></svg>" />
+  <link rel="icon" type="image/x-icon" href="Logo/icon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Logo/icon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Logo/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="Logo/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="Logo/icon-256.png" />
+
+  <title>Terms of Service — Screen Monk</title>
+  <meta name="description" content="Terms of Service for Screen Monk, a local-first Windows screen-time and digital wellbeing application, and its official website." />
+  <meta name="author" content="Srinivas Jangiti" />
+  <meta name="copyright" content="© 2026 Srinivas Jangiti. All rights reserved." />
+
+  <link rel="canonical" href="https://screenmonk.srinivasjangiti.in/terms" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Screen Monk" />
+  <meta property="og:title" content="Terms of Service — Screen Monk" />
+  <meta property="og:description" content="Terms governing your use of the Screen Monk Windows desktop application and website." />
+  <meta property="og:url" content="https://screenmonk.srinivasjangiti.in/terms" />
+  <meta property="og:image" content="https://screenmonk.srinivasjangiti.in/Images/6.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=3.0.6" />
+</head>
+<body data-cold>
+
+  <a class="legal-back" href="/" aria-label="Back to Screen Monk">← back</a>
+
+  <main class="legal" id="legal" aria-labelledby="legal-title">
+
+    <header class="legal__head">
+      <span class="legal__rule" aria-hidden="true"></span>
+      <p class="legal__eyebrow">Screen Monk</p>
+      <h1 class="legal__title" id="legal-title">Terms of Service</h1>
+      <p class="legal__meta">
+        Effective December 14, 2026 &middot; Screen Monk for Windows
+      </p>
+      <p class="legal__copyright">
+        &copy; 2026 Srinivas Jangiti. All rights reserved.
+      </p>
+      <p class="legal__lede">
+        These Terms of Service govern your access to and use of the Screen
+        Monk desktop application for Windows and the Screen Monk website.
+      </p>
+    </header>
+
+    <nav class="legal__toc" aria-label="Sections in these terms">
+      <p class="legal__toc-label">Contents</p>
+      <ol>
+        <li><a href="#section-1"><span class="legal__toc-num">01</span><span class="legal__toc-title">Acceptance of Terms</span></a></li>
+        <li><a href="#section-2"><span class="legal__toc-num">02</span><span class="legal__toc-title">The Application and Release Versions</span></a></li>
+        <li><a href="#section-3"><span class="legal__toc-num">03</span><span class="legal__toc-title">Accounts and Authentication</span></a></li>
+        <li><a href="#section-4"><span class="legal__toc-num">04</span><span class="legal__toc-title">Licence and Intellectual Property</span></a></li>
+        <li><a href="#section-5"><span class="legal__toc-num">05</span><span class="legal__toc-title">Acceptable Use and User Responsibilities</span></a></li>
+        <li><a href="#section-6"><span class="legal__toc-num">06</span><span class="legal__toc-title">Privacy and Local Data</span></a></li>
+        <li><a href="#section-7"><span class="legal__toc-num">07</span><span class="legal__toc-title">Third-Party Services</span></a></li>
+        <li><a href="#section-8"><span class="legal__toc-num">08</span><span class="legal__toc-title">Updates, Suspension, and Termination</span></a></li>
+        <li><a href="#section-9"><span class="legal__toc-num">09</span><span class="legal__toc-title">Disclaimer of Warranties</span></a></li>
+        <li><a href="#section-10"><span class="legal__toc-num">10</span><span class="legal__toc-title">Limitation of Liability</span></a></li>
+        <li><a href="#section-11"><span class="legal__toc-num">11</span><span class="legal__toc-title">Indemnification</span></a></li>
+        <li><a href="#section-12"><span class="legal__toc-num">12</span><span class="legal__toc-title">Governing Law and Jurisdiction</span></a></li>
+        <li><a href="#section-13"><span class="legal__toc-num">13</span><span class="legal__toc-title">General Provisions</span></a></li>
+        <li><a href="#section-14"><span class="legal__toc-num">14</span><span class="legal__toc-title">Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <article class="legal__body">
+
+      <section class="legal__section" id="section-1" aria-labelledby="legal-h-1">
+        <h2 class="legal__h2" id="legal-h-1"><span class="legal__num">01</span><span class="legal__h2-text">Acceptance of Terms</span></h2>
+        <p>
+          These Terms of Service (<strong>"Terms"</strong>) form a binding
+          agreement between you and Srinivas Jangiti (the
+          <strong>"Creator"</strong>, <strong>"we"</strong>,
+          <strong>"us"</strong>, <strong>"our"</strong>), governing your use
+          of the Screen Monk desktop application for Windows (the
+          <strong>"Application"</strong>) and the official websites at
+          <a class="legal__inline" href="https://screenmonk.srinivasjangiti.in/">screenmonk.srinivasjangiti.in</a>
+          and
+          <a class="legal__inline" href="https://screenmonk.vercel.app/">screenmonk.vercel.app</a>
+          (together, <strong>"Screen Monk"</strong>).
+        </p>
+        <p>
+          By downloading, installing, accessing, signing in to, or using Screen
+          Monk, you confirm that you have read, understood, and agree to be
+          bound by these Terms and our
+          <a class="legal__inline" href="/privacy">Privacy Policy</a>. If you
+          do not agree, do not install or use Screen Monk.
+        </p>
+        <p>
+          If you use Screen Monk on behalf of an organisation, you represent
+          that you have authority to bind that organisation to these Terms.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-2" aria-labelledby="legal-h-2">
+        <h2 class="legal__h2" id="legal-h-2"><span class="legal__num">02</span><span class="legal__h2-text">The Application and Release Versions</span></h2>
+        <p>
+          Screen Monk is a personal screen-time tracking, focus, and digital
+          wellbeing application for Windows. Official builds are distributed
+          through the
+          <a class="legal__inline" href="https://apps.microsoft.com/detail/9p0zb405dsfr?hl=en-GB&gl=IN" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.
+        </p>
+        <p>
+          Screen Monk operates across two release stages:
+        </p>
+        <ul class="legal__list">
+          <li><strong>Currently published version (<code>v3.0.4</code>):</strong> Runs locally on Windows without requiring an account or sign-in.</li>
+          <li><strong>Upcoming authenticated version:</strong> Requires signing in via Clerk (with Google or email sign-in) to unlock the desktop application, while continuing to store all screen-time and Vault activity strictly locally on your device.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-3" aria-labelledby="legal-h-3">
+        <h2 class="legal__h2" id="legal-h-3"><span class="legal__num">03</span><span class="legal__h2-text">Accounts and Authentication</span></h2>
+        <p>
+          To use versions of Screen Monk that require authentication, you must
+          be at least 13 years old (or the minimum age required in your
+          jurisdiction to consent to online services) and authenticate using a
+          valid Google or email sign-in through our authentication provider,
+          Clerk.
+        </p>
+        <p>
+          You are responsible for maintaining the security of your device, your
+          Windows session, and the Google or email account used to sign in to
+          Screen Monk. You must not share authentication sessions to bypass
+          access controls, automate sign-ins, or use another person's account
+          without permission.
+        </p>
+        <p>
+          You may sign out at any time from Settings inside the desktop
+          application, or request permanent deletion of your authentication
+          account record as described in the
+          <a class="legal__inline" href="/privacy#section-10">Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-4" aria-labelledby="legal-h-4">
+        <h2 class="legal__h2" id="legal-h-4"><span class="legal__num">04</span><span class="legal__h2-text">Licence and Intellectual Property</span></h2>
+        <p>
+          Screen Monk—including the desktop application, website, name, logo,
+          design system, documentation, and underlying code—remains the
+          property of Srinivas Jangiti and is protected by applicable copyright,
+          trademark, and intellectual property laws.
+        </p>
+        <p>
+          Subject to your compliance with these Terms, we grant you a limited,
+          non-exclusive, non-transferable, non-sublicensable, revocable licence
+          to install and use Screen Monk on Windows devices that you own or
+          control, and to access the Screen Monk website.
+        </p>
+        <p>
+          Except where expressly permitted by applicable law, you agree not to:
+        </p>
+        <ul class="legal__list">
+          <li>Redistribute, sell, rent, lease, sublicense, or commercially host Screen Monk without prior written consent.</li>
+          <li>Reverse engineer, decompile, disassemble, or tamper with Screen Monk's authentication or security mechanisms.</li>
+          <li>Remove or alter any copyright, trademark, or proprietary notice in Screen Monk.</li>
+          <li>Use the Screen Monk name or logo in a way that implies endorsement or affiliation without permission.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-5" aria-labelledby="legal-h-5">
+        <h2 class="legal__h2" id="legal-h-5"><span class="legal__num">05</span><span class="legal__h2-text">Acceptable Use and User Responsibilities</span></h2>
+        <p>
+          You are solely responsible for how you configure and use Screen Monk,
+          for safeguarding your computer and Vault folder, and for any data you
+          export or share from your Vault.
+        </p>
+        <p>
+          You agree that you will not use Screen Monk:
+        </p>
+        <ul class="legal__list">
+          <li>In violation of any applicable local, national, or international law or regulation.</li>
+          <li>To monitor, record, or track any other person's device activity without their knowledge and any legally required consent or authorization.</li>
+          <li>To interfere with, disrupt, probe, or bypass Screen Monk's authentication endpoints, Clerk infrastructure, or website availability.</li>
+          <li>For automated scraping, abuse, or unauthorized access to third-party services.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-6" aria-labelledby="legal-h-6">
+        <h2 class="legal__h2" id="legal-h-6"><span class="legal__num">06</span><span class="legal__h2-text">Privacy and Local Data</span></h2>
+        <p>
+          Our handling of local Vault activity data, Clerk authentication, and
+          Google Sign-In user data (including compliance with the Google API
+          Services User Data Policy) is described in our
+          <a class="legal__inline" href="/privacy">Privacy Policy</a>. Because
+          your Vault resides on your local machine, you are solely responsible
+          for maintaining backups and protecting physical and OS-level access to
+          your Vault.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-7" aria-labelledby="legal-h-7">
+        <h2 class="legal__h2" id="legal-h-7"><span class="legal__num">07</span><span class="legal__h2-text">Third-Party Services</span></h2>
+        <p>
+          Screen Monk integrates with or relies on third-party services such as
+          <strong>Clerk</strong> (authentication), <strong>Google</strong>
+          (optional Google Sign-In and website fonts), the
+          <strong>Microsoft Store</strong> (distribution), and
+          <strong>Vercel</strong> (website hosting). Your use of those third-party
+          services is subject to their respective terms and policies. We are not
+          responsible for the availability, outages, or practices of third-party
+          services outside our control.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-8" aria-labelledby="legal-h-8">
+        <h2 class="legal__h2" id="legal-h-8"><span class="legal__num">08</span><span class="legal__h2-text">Updates, Suspension, and Termination</span></h2>
+        <p>
+          We may update, modify, or discontinue features of Screen Monk at any
+          time, including releasing updates through the Microsoft Store.
+        </p>
+        <p>
+          You may stop using Screen Monk at any time by signing out,
+          uninstalling the Application, deleting your local Vault folder, and
+          requesting deletion of your authentication account. We may suspend or
+          terminate your access to authenticated features if you violate these
+          Terms or misuse the authentication service.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-9" aria-labelledby="legal-h-9">
+        <h2 class="legal__h2" id="legal-h-9"><span class="legal__num">09</span><span class="legal__h2-text">Disclaimer of Warranties</span></h2>
+        <p class="legal__caps">
+          SCREEN MONK IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS,
+          WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT
+          LIMITATION IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+          PARTICULAR PURPOSE, ACCURACY, AND NON-INFRINGEMENT.
+        </p>
+        <p>
+          We do not warrant that Screen Monk will be uninterrupted, error-free,
+          compatible with every Windows configuration, or free of inaccuracies in
+          foreground window or website-label detection. You assume all risk for
+          relying on recorded metrics or enforcing self-imposed application
+          limits.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-10" aria-labelledby="legal-h-10">
+        <h2 class="legal__h2" id="legal-h-10"><span class="legal__num">10</span><span class="legal__h2-text">Limitation of Liability</span></h2>
+        <p class="legal__caps">
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL
+          THE CREATOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+          CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
+          DATA, PROFITS, REVENUE, OR GOODWILL ARISING OUT OF OR RELATED TO YOUR
+          USE OF OR INABILITY TO USE SCREEN MONK.
+        </p>
+        <p class="legal__caps">
+          IN NO EVENT SHALL THE CREATOR'S TOTAL AGGREGATE LIABILITY FOR ALL
+          CLAIMS ARISING OUT OF OR RELATING TO SCREEN MONK EXCEED THE GREATER OF
+          (A) THE AMOUNT YOU PAID TO THE CREATOR FOR SCREEN MONK IN THE TWELVE
+          (12) MONTHS PRECEDING THE CLAIM, OR (B) ONE HUNDRED UNITED STATES
+          DOLLARS (US$100).
+        </p>
+        <p>
+          Where applicable law does not permit certain disclaimers or
+          limitations of liability, those limitations apply to the fullest
+          extent permitted by law.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-11" aria-labelledby="legal-h-11">
+        <h2 class="legal__h2" id="legal-h-11"><span class="legal__num">11</span><span class="legal__h2-text">Indemnification</span></h2>
+        <p>
+          To the extent permitted by law, you agree to indemnify and hold
+          harmless the Creator from claims, liabilities, damages, and reasonable
+          costs arising out of your breach of these Terms, your unlawful use of
+          Screen Monk (including unauthorized monitoring of another person), or
+          data you export or share from your Vault.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-12" aria-labelledby="legal-h-12">
+        <h2 class="legal__h2" id="legal-h-12"><span class="legal__num">12</span><span class="legal__h2-text">Governing Law and Jurisdiction</span></h2>
+        <p>
+          These Terms are governed by the laws of the Republic of India, without
+          regard to conflict-of-laws rules. Subject to mandatory consumer rights
+          under applicable local law, the courts of Hyderabad, Telangana, India
+          shall have exclusive jurisdiction over disputes arising from these
+          Terms or Screen Monk.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-13" aria-labelledby="legal-h-13">
+        <h2 class="legal__h2" id="legal-h-13"><span class="legal__num">13</span><span class="legal__h2-text">General Provisions</span></h2>
+        <p>
+          We may revise these Terms from time to time; the updated effective
+          date will appear at the top of this page. Continued use of Screen Monk
+          after revised Terms take effect constitutes acceptance of the changes.
+          If any provision of these Terms is held invalid or unenforceable, the
+          remaining provisions remain in full force. Failure to enforce any
+          right is not a waiver. Together with the
+          <a class="legal__inline" href="/privacy">Privacy Policy</a>, these
+          Terms represent the entire agreement between you and the Creator
+          regarding Screen Monk.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-14" aria-labelledby="legal-h-14">
+        <h2 class="legal__h2" id="legal-h-14"><span class="legal__num">14</span><span class="legal__h2-text">Contact</span></h2>
+        <p>
+          Questions regarding these Terms of Service may be directed to:
+        </p>
+        <div class="legal__contact">
+          <p class="legal__contact-label">Write to</p>
+          <p class="legal__contact-line">
+            <a class="legal__inline" href="mailto:srinivasajan.work@gmail.com">srinivasajan.work@gmail.com</a>
+          </p>
+        </div>
+        <p class="legal__signoff">
+          Screen Monk is an independent software project by Srinivas Jangiti.
+        </p>
+        <p class="legal__sign">
+          <span aria-hidden="true">&mdash;</span>
+          Screen Monk
+        </p>
+      </section>
+
+    </article>
+
+    <footer class="legal__foot">
+      <p>
+        <a class="legal__inline" href="/">← back to Screen Monk</a>
+        &nbsp;&middot;&nbsp;
+        <a class="legal__inline" href="/privacy">Privacy Policy</a>
+      </p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

@@ -601,6 +601,16 @@ body.is-warm .music-start__hint { color: var(--ember-soft); }
   transition: opacity var(--t-slow) var(--ease) 120ms, transform var(--t-slow) var(--ease) 120ms;
 }
 
+.scene__eyebrow {
+  font-family: var(--sans); font-weight: 400;
+  font-size: 0.7rem; letter-spacing: 0.34em; text-transform: uppercase;
+  color: var(--ice-dim);
+  text-shadow: 0 1px 14px rgba(5, 8, 15, 0.95);
+  margin: 0 0 1.35rem;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity var(--t-slow) var(--ease), transform var(--t-slow) var(--ease);
+}
+.scene.is-in .scene__eyebrow { opacity: 1; transform: none; }
 .scene.is-in .display { opacity: 1; transform: none; }
 .scene.is-in .lede { opacity: 1; transform: none; }
 
@@ -1132,6 +1142,7 @@ body.is-warm .top-cta-stack { visibility: hidden; pointer-events: none; }
 
 @media (max-width: 560px) {
   :root { --gutter: 1.2rem; }
+  .scene__eyebrow { font-size: 0.64rem; letter-spacing: 0.22em; }
   .scene__content { text-align: center; }
   .counter__sep { display: none; }
   .counter { gap: 1.4rem 1.6rem; }
@@ -1151,7 +1162,7 @@ body.is-warm .top-cta-stack { visibility: hidden; pointer-events: none; }
   .scenery__layer { opacity: 1 !important; }
   .scenery__layer:not(:first-child) { opacity: 0 !important; }
   .scenery__layer:first-child { opacity: 1 !important; }
-  .display, .lede { opacity: 1 !important; transform: none !important; }
+  .scene__eyebrow, .display, .lede { opacity: 1 !important; transform: none !important; }
   .grain { animation: none !important; }
 }
 
@@ -1168,18 +1179,28 @@ body.is-warm .top-cta-stack { visibility: hidden; pointer-events: none; }
 .credits-phase__legal {
   margin: 2.2rem 0 0;          /* breathing room below the phone line */
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
   text-align: center;
 }
 .credits-phase__legal a {
   font-family: var(--sans);
   font-weight: 300;
-  font-size: 0.66rem;          /* smaller than the contact line, almost a label */
-  letter-spacing: 0.32em;
+  font-size: 0.68rem;          /* smaller than the contact line, almost a label */
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ice-faint);
-  opacity: 0.55;               /* a touch fainter than the year line */
+  opacity: 0.78;
   text-decoration: none;
   transition: color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
+}
+.credits-phase__legal-sep {
+  font-size: 0.72rem;
+  color: var(--ice-faint);
+  opacity: 0.45;
 }
 .credits-phase__legal a:hover,
 .credits-phase__legal a:focus-visible {

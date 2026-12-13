@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <meta name="color-scheme" content="dark" />
+
+  <!--
+    Defense-in-depth header posture. The privacy policy page is
+    fully static and does not load any scripts, so the CSP is
+    tightened: no scripts, no remote connections beyond Google
+    Fonts (typography only, same as the rest of the site).
+    The policy remains completely readable with JavaScript disabled
+    and requires no authentication.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com data:;
+    img-src 'self' data:;
+    media-src 'self';
+    connect-src 'self';
+    base-uri 'self';
+    form-action 'self';
+    object-src 'none';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="Permissions-Policy" content="
+    camera=(),
+    microphone=(),
+    geolocation=(),
+    payment=(),
+    usb=(),
+    magnetometer=(),
+    accelerometer=(),
+    gyroscope=(),
+    interest-cohort=();" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' fill='%2305080f'/><path d='M24 8 C 30 18, 34 24, 34 31 a10 10 0 0 1 -20 0 C 14 24, 18 18, 24 8 Z' fill='none' stroke='%23c9d6e3' stroke-width='1.4' stroke-linecap='round'/><circle cx='24' cy='31' r='2.2' fill='%23c9d6e3'/></svg>" />
+  <link rel="icon" type="image/x-icon" href="Logo/icon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Logo/icon-16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Logo/icon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="Logo/icon-48.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="Logo/icon-256.png" />
+
+  <title>Privacy Policy — Screen Monk</title>
+  <meta name="description" content="Privacy Policy for Screen Monk, a local-first Windows screen-time and digital wellbeing application. Discloses local Vault activity storage, Clerk authentication with Google and email sign-in, Google API Services User Data Policy compliance, and deletion procedures." />
+  <meta name="author" content="Srinivas Jangiti" />
+  <meta name="copyright" content="© 2026 Srinivas Jangiti. All rights reserved." />
+
+  <link rel="canonical" href="https://screenmonk.srinivasjangiti.in/privacy" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Screen Monk" />
+  <meta property="og:title" content="Privacy Policy — Screen Monk" />
+  <meta property="og:description" content="Your screen-time and Vault data remain strictly local on your Windows device. Read how Screen Monk handles local activity storage, Clerk authentication, Google sign-in, and data deletion." />
+  <meta property="og:url" content="https://screenmonk.srinivasjangiti.in/privacy" />
+  <meta property="og:image" content="https://screenmonk.srinivasjangiti.in/Images/6.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=3.0.6" />
+</head>
+<body data-cold>
+
+  <a class="legal-back" href="/" aria-label="Back to Screen Monk">← back</a>
+
+  <main class="legal" id="legal" aria-labelledby="legal-title">
+
+    <header class="legal__head">
+      <span class="legal__rule" aria-hidden="true"></span>
+      <p class="legal__eyebrow">Screen Monk</p>
+      <h1 class="legal__title" id="legal-title">Privacy Policy</h1>
+      <p class="legal__meta">
+        Effective December 14, 2026 &middot; Screen Monk for Windows
+      </p>
+      <p class="legal__copyright">
+        &copy; 2026 Srinivas Jangiti. All rights reserved.
+      </p>
+      <p class="legal__lede">
+        Your screen-time and application activity data stay strictly on your
+        own machine. In the upcoming authenticated release, only account
+        sign-in credentials and identity metadata are processed through Clerk
+        (including optional Google sign-in) so you can unlock the desktop app.
+      </p>
+    </header>
+
+    <nav class="legal__toc" aria-label="Sections in this policy">
+      <p class="legal__toc-label">Contents</p>
+      <ol>
+        <li><a href="#section-1"><span class="legal__toc-num">01</span><span class="legal__toc-title">Scope and Version Distinction</span></a></li>
+        <li><a href="#section-2"><span class="legal__toc-num">02</span><span class="legal__toc-title">Architecture at a Glance</span></a></li>
+        <li><a href="#section-3"><span class="legal__toc-num">03</span><span class="legal__toc-title">Local Screen-Time and Activity Data</span></a></li>
+        <li><a href="#section-4"><span class="legal__toc-num">04</span><span class="legal__toc-title">Local Storage and the Vault</span></a></li>
+        <li><a href="#section-5"><span class="legal__toc-num">05</span><span class="legal__toc-title">Authentication and Account Data (Upcoming Release)</span></a></li>
+        <li><a href="#section-6"><span class="legal__toc-num">06</span><span class="legal__toc-title">Google Sign-In and Google API Services User Data Policy</span></a></li>
+        <li><a href="#section-7"><span class="legal__toc-num">07</span><span class="legal__toc-title">Website Network Requests</span></a></li>
+        <li><a href="#section-8"><span class="legal__toc-num">08</span><span class="legal__toc-title">Third-Party Services and Components</span></a></li>
+        <li><a href="#section-9"><span class="legal__toc-num">09</span><span class="legal__toc-title">Data Sharing and Disclosure</span></a></li>
+        <li><a href="#section-10"><span class="legal__toc-num">10</span><span class="legal__toc-title">User Controls, Retention, and Deletion</span></a></li>
+        <li><a href="#section-11"><span class="legal__toc-num">11</span><span class="legal__toc-title">Security</span></a></li>
+        <li><a href="#section-12"><span class="legal__toc-num">12</span><span class="legal__toc-title">Children's Privacy</span></a></li>
+        <li><a href="#section-13"><span class="legal__toc-num">13</span><span class="legal__toc-title">Changes to This Privacy Policy</span></a></li>
+        <li><a href="#section-14"><span class="legal__toc-num">14</span><span class="legal__toc-title">Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <article class="legal__body">
+
+      <section class="legal__section" id="section-1" aria-labelledby="legal-h-1">
+        <h2 class="legal__h2" id="legal-h-1"><span class="legal__num">01</span><span class="legal__h2-text">Scope and Version Distinction</span></h2>
+        <p>
+          This Privacy Policy explains how <strong>Screen Monk</strong>, created
+          and maintained by Srinivas Jangiti (the <strong>"Creator"</strong>,
+          <strong>"we"</strong>, <strong>"us"</strong>), handles information
+          across the Screen Monk Windows desktop application and the official
+          websites at
+          <a class="legal__inline" href="https://screenmonk.srinivasjangiti.in/">screenmonk.srinivasjangiti.in</a>
+          and
+          <a class="legal__inline" href="https://screenmonk.vercel.app/">screenmonk.vercel.app</a>.
+          Your use of Screen Monk is also governed by our
+          <a class="legal__inline" href="/terms">Terms of Service</a>.
+        </p>
+
+        <h3 class="legal__h3">Currently published version (v3.0.4 on Microsoft Store)</h3>
+        <p>
+          The currently published Microsoft Store release (<code>v3.0.4</code>)
+          runs entirely offline and locally on Windows without accounts or
+          sign-in. It does not transmit user identity, authentication tokens, or
+          screen-time activity to any external server.
+        </p>
+
+        <h3 class="legal__h3">Upcoming authenticated version</h3>
+        <p>
+          The upcoming update to Screen Monk introduces user sign-in via
+          <strong>Clerk</strong> (supporting <strong>Google sign-in</strong> and
+          <strong>email sign-in</strong>) to authenticate your desktop session
+          before unlocking the Application. Even with sign-in enabled, all
+          screen-time, window-title, browser-label, focus, limit, and Vault
+          activity data remain strictly local on your machine.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-2" aria-labelledby="legal-h-2">
+        <h2 class="legal__h2" id="legal-h-2"><span class="legal__num">02</span><span class="legal__h2-text">Architecture at a Glance</span></h2>
+        <p>
+          Screen Monk maintains a strict boundary between
+          <strong>account authentication</strong> (upcoming authenticated version)
+          and <strong>screen-time activity</strong> (all versions).
+        </p>
+        <ul class="legal__list">
+          <li><strong>Activity data — local only:</strong> Application usage, window titles, browser site labels, idle periods, focus sessions, limits, categories, rules, settings, exports, and local logs are stored exclusively on your Windows machine inside your Vault and app user-data directory. Screen Monk has no cloud sync and no backend server storing your activity history.</li>
+          <li><strong>Authentication data — Clerk &amp; local DPAPI session (upcoming release):</strong> When you sign in using Google or email, Clerk processes your authentication credentials and returns OAuth tokens and basic identity claims (such as your account ID, email address, display name, and profile picture URL if provided) so the desktop app can verify and display your signed-in session.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-3" aria-labelledby="legal-h-3">
+        <h2 class="legal__h2" id="legal-h-3"><span class="legal__num">03</span><span class="legal__h2-text">Local Screen-Time and Activity Data</span></h2>
+        <p>
+          While running on your Windows computer, Screen Monk processes the
+          following categories of information locally on your device to provide
+          screen-time tracking and focus features:
+        </p>
+
+        <h3 class="legal__h3">Foreground application and window information</h3>
+        <p>
+          The foreground process name, executable path, display name, active
+          window title, and duration spent in the foreground. Screen Monk uses
+          foreground-window classification to determine whether a real
+          user-facing application is active, rather than stopping tracking on
+          keyboard or mouse inactivity.
+        </p>
+
+        <h3 class="legal__h3">Application metadata and icons</h3>
+        <p>
+          Display names, executable paths, category assignments, and app icons
+          extracted locally from installed Windows executables and AppX packages
+          so your dashboard displays recognizable icons.
+        </p>
+
+        <h3 class="legal__h3">Browser site labels (best-effort from window titles)</h3>
+        <p>
+          For supported browsers, Screen Monk reads the active browser window
+          title to extract a domain name when present, or falls back to a
+          cleaned page-title segment when no domain appears in the window title.
+          Full browser URLs, query strings, and page contents are not read or
+          stored.
+        </p>
+
+        <h3 class="legal__h3">Auxiliary input state and system power events</h3>
+        <p>
+          Keyboard/mouse idle duration via the Windows
+          <code>GetLastInputInfo</code> API (recorded as auxiliary telemetry for
+          break reminders, focus telemetry, and idle periods) and system power
+          or lock events (sleep, wake, lock, unlock) so locked or suspended time
+          is not counted as active usage.
+        </p>
+
+        <h3 class="legal__h3">Focus sessions, limits, categories, rules, and preferences</h3>
+        <p>
+          Focus session timings and distraction events, daily or weekly app
+          limits, custom categories, auto-categorization rules, floating widget
+          positions, and app preferences (such as theme, Privacy Mode, break
+          reminders, startup preference, and retention window).
+        </p>
+
+        <h3 class="legal__h3">Local diagnostic logs</h3>
+        <p>
+          Rolling application logs (stored inside your Vault's <code>Logs</code>
+          folder) and startup diagnostic logs (stored in the app's local
+          <code>userData</code> directory) used solely for local troubleshooting.
+          These logs are not automatically transmitted off your machine.
+        </p>
+
+        <h3 class="legal__h3 legal__h3--callout">What Screen Monk does not collect</h3>
+        <p>
+          Screen Monk does not capture screenshots, screen recordings,
+          keystrokes, clipboard contents, microphone or camera input, contacts,
+          calendar entries, email bodies, file contents, biometric data,
+          financial/payment details, or GPS/precise location data. Screen Monk
+          also includes no third-party advertising networks or behavioral
+          analytics SDKs inside the desktop application.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-4" aria-labelledby="legal-h-4">
+        <h2 class="legal__h2" id="legal-h-4"><span class="legal__num">04</span><span class="legal__h2-text">Local Storage and the Vault</span></h2>
+        <p>
+          Screen Monk stores all screen-time and activity records in a normal
+          Windows folder you choose called the <strong>Vault</strong>. You can
+          inspect, move, or delete your Vault folder at any time in Windows
+          Explorer.
+        </p>
+        <p>
+          Inside a Vault, Screen Monk writes:
+        </p>
+        <ul class="legal__list">
+          <li><code>Database/screenmonk.db</code> — a local SQLite database (via <code>better-sqlite3</code>) storing activity spans, idle periods, website site labels, app records, limits, categories, rules, focus sessions, and daily summaries, plus local timestamped database backups when requested.</li>
+          <li><code>Assets/icons/</code> — cached application icons extracted locally from executables on your PC.</li>
+          <li><code>Settings/settings.json</code> — Vault-level application preferences.</li>
+          <li><code>Exports/</code> — CSV or JSON files created when you explicitly run an export.</li>
+          <li><code>Logs/</code> — rolling local application logs.</li>
+          <li><code>.screenmonk-vault</code> — a small marker file identifying the directory as a Screen Monk Vault.</li>
+        </ul>
+        <p>
+          Screen Monk also stores app-level configuration (such as the path to
+          your active Vault, recent Vault list, onboarding completion state, and
+          window bounds) locally in Electron's <code>userData</code> directory
+          via <code>electron-store</code> (<code>config.json</code>).
+        </p>
+        <p>
+          Screen Monk does not upload, sync, or mirror your Vault or activity
+          database to any remote server. If you choose to place your Vault
+          inside a folder synced by your own cloud-storage software (such as
+          OneDrive or Dropbox), that syncing is controlled solely by your own
+          system configuration.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-5" aria-labelledby="legal-h-5">
+        <h2 class="legal__h2" id="legal-h-5"><span class="legal__num">05</span><span class="legal__h2-text">Authentication and Account Data (Upcoming Release)</span></h2>
+        <p>
+          In the upcoming authenticated release, Screen Monk requires sign-in
+          before unlocking the desktop application. Authentication is used solely
+          to verify your identity, maintain an authorized desktop session, and
+          protect the application against automated abuse.
+        </p>
+
+        <h3 class="legal__h3">Sign-in methods and OAuth flow</h3>
+        <p>
+          Authentication is powered by <strong>Clerk</strong> (operated by
+          Clerk, Inc.). You may sign in using:
+        </p>
+        <ul class="legal__list">
+          <li><strong>Google sign-in</strong> (Google OAuth via Clerk).</li>
+          <li><strong>Email sign-in</strong> (email verification / credentials handled directly by Clerk).</li>
+        </ul>
+        <p>
+          When you click <em>Sign in with browser</em> in the desktop
+          application, Screen Monk launches your default system browser to
+          Clerk's HTTPS OAuth authorization endpoint using OAuth 2.0
+          Authorization Code flow with PKCE (<code>S256</code>), a CSRF
+          <code>state</code> parameter, and scopes
+          <code>email</code>, <code>profile</code>, and
+          <code>offline_access</code>. After authentication completes, Clerk
+          redirects back to the desktop application via the custom protocol
+          <code>screenmonk://auth/callback</code>, and the app exchanges the
+          authorization code directly with Clerk's HTTPS token endpoint.
+        </p>
+
+        <h3 class="legal__h3">Account information processed</h3>
+        <p>
+          Depending on your chosen sign-in method and profile settings, Clerk
+          and the Screen Monk desktop application process the following account
+          information:
+        </p>
+        <ul class="legal__list">
+          <li><strong>Account identifier (<code>sub</code>):</strong> Your unique Clerk subject/user ID.</li>
+          <li><strong>Email details:</strong> Your email address and email verification status (<code>email_verified</code>).</li>
+          <li><strong>Profile details:</strong> Your display name, given name, family name, preferred username, and profile picture URL (<code>picture</code>), where provided by Google or Clerk.</li>
+          <li><strong>Session tokens:</strong> OAuth <code>access_token</code>, <code>refresh_token</code>, and <code>id_token</code>, along with granted scopes and token issuance/expiration timestamps.</li>
+          <li><strong>Authentication service metadata:</strong> Standard security and account metadata maintained by Clerk during browser sign-in (such as account creation time, last sign-in time, and network/security signals like IP address or bot-protection checks processed by Clerk).</li>
+        </ul>
+
+        <h3 class="legal__h3">How authentication data is stored and used</h3>
+        <p>
+          Screen Monk uses your account data strictly to verify your session,
+          refresh tokens when needed, check revocation status, and display your
+          account name, email address, or account ID inside Settings. On
+          Windows, the desktop application encrypts your stored session tokens
+          and cached profile locally inside <code>userData</code> using
+          <strong>Windows DPAPI</strong> (via Electron's
+          <code>safeStorage</code> API) and does not write plaintext tokens to
+          disk.
+        </p>
+        <p>
+          Your screen-time Vault data is never linked to, transmitted with, or
+          uploaded alongside your Clerk account. The Creator does not receive
+          your Google or email password.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-6" aria-labelledby="legal-h-6">
+        <h2 class="legal__h2" id="legal-h-6"><span class="legal__num">06</span><span class="legal__h2-text">Google Sign-In and Google API Services User Data Policy</span></h2>
+        <p>
+          When you choose to sign in to Screen Monk with your Google Account
+          (facilitated via Clerk OAuth), Screen Monk accesses only basic
+          OpenID/OAuth identity and profile information necessary to authenticate
+          you: your Google email address, email verification status, display
+          name (and given/family name), profile picture URL, and OAuth account
+          identifier.
+        </p>
+        <p>
+          Screen Monk does <strong>not</strong> request access to Gmail, Google
+          Drive, Google Calendar, Contacts, YouTube, or any other Google
+          Workspace or sensitive/restricted Google API data.
+        </p>
+        <p>
+          <strong>Google API Services User Data Policy compliance:</strong>
+          Screen Monk's use and transfer to any other app of information
+          received from Google APIs will adhere to the
+          <a class="legal__inline" href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the <strong>Limited Use</strong> requirements. In
+          particular:
+        </p>
+        <ul class="legal__list">
+          <li>Google user data is used solely to authenticate your Screen Monk account and display your signed-in profile in the Application.</li>
+          <li>Google user data is never used for targeted advertising, marketing profiling, creditworthiness checks, data brokering, or training generalized AI/ML models.</li>
+          <li>Google user data is not transferred or sold to third parties, except to Clerk (our authentication processor necessary to operate sign-in) or where required by applicable law.</li>
+          <li>Human access to authentication records by the Creator is limited strictly to security, abuse prevention, technical support, or fulfilling your account deletion request.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-7" aria-labelledby="legal-h-7">
+        <h2 class="legal__h2" id="legal-h-7"><span class="legal__num">07</span><span class="legal__h2-text">Website Network Requests</span></h2>
+        <p>
+          Our public website (<code>screenmonk.srinivasjangiti.in</code> and
+          <code>screenmonk.vercel.app</code>) does not use advertising pixels,
+          behavioral tracking cookies, or third-party analytics scripts.
+        </p>
+        <ul class="legal__list">
+          <li><strong>All pages:</strong> Load typography from Google Fonts (<code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>) and static assets hosted on Vercel.</li>
+          <li><strong>Public legal pages (<code>/privacy</code> and <code>/terms</code>):</strong> Require no authentication and run no scripts.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-8" aria-labelledby="legal-h-8">
+        <h2 class="legal__h2" id="legal-h-8"><span class="legal__num">08</span><span class="legal__h2-text">Third-Party Services and Components</span></h2>
+        <p>
+          Screen Monk relies on the following third-party services and local
+          software components:
+        </p>
+        <ul class="legal__list">
+          <li><strong>Clerk (Clerk, Inc.)</strong> — Third-party authentication provider for the upcoming authenticated release (handles email and Google OAuth sign-in, session tokens, and account metadata). See <a class="legal__inline" href="https://clerk.com/legal/privacy" target="_blank" rel="noopener noreferrer">Clerk's Privacy Policy</a>.</li>
+          <li><strong>Google LLC</strong> — Identity provider when you choose Google sign-in (subject to <a class="legal__inline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>), and provider of Google Fonts on the website.</li>
+          <li><strong>Microsoft Corporation (Microsoft Store)</strong> — Distributes the published Screen Monk Windows application, governed by Microsoft's store and privacy terms.</li>
+          <li><strong>Vercel Inc.</strong> — Hosts the Screen Monk website and processes standard HTTP delivery logs.</li>
+          <li><strong>Local desktop libraries</strong> — Electron, React, <code>better-sqlite3</code>, <code>electron-store</code>, and <code>koffi</code> operate locally on your Windows device and do not transmit your screen-time data externally.</li>
+        </ul>
+      </section>
+
+      <section class="legal__section" id="section-9" aria-labelledby="legal-h-9">
+        <h2 class="legal__h2" id="legal-h-9"><span class="legal__num">09</span><span class="legal__h2-text">Data Sharing and Disclosure</span></h2>
+        <p>
+          Screen Monk does not sell, rent, lease, or trade your personal
+          information or activity data. Because your screen-time and Vault
+          activity records stay on your Windows machine, neither the Creator nor
+          any third party possesses or can disclose your activity history.
+        </p>
+        <p>
+          Limited authentication metadata held in our Clerk project (such as your
+          account ID, email address, name, and sign-in timestamps) is shared only
+          with Clerk as necessary to provide authentication, or if required to
+          comply with a valid legal obligation, enforce our Terms of Service, or
+          protect against security abuse.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-10" aria-labelledby="legal-h-10">
+        <h2 class="legal__h2" id="legal-h-10"><span class="legal__num">10</span><span class="legal__h2-text">User Controls, Retention, and Deletion</span></h2>
+
+        <h3 class="legal__h3">Managing and exporting local Vault data</h3>
+        <p>
+          You can view your locally stored metrics across the dashboard, export
+          your Vault data as CSV or JSON, create a local database backup, or
+          open your Vault folder directly in Windows Explorer from the
+          <strong>Vault</strong> screen. In <strong>Settings</strong>, you can
+          also enable <strong>Privacy Mode</strong> (globally or per app) to
+          mask recorded window titles locally, or reset/forget the active Vault
+          pointer without deleting files on disk.
+        </p>
+
+        <h3 class="legal__h3">Automatic local retention pruning</h3>
+        <p>
+          In <strong>Settings &rarr; Data &rarr; Retention</strong>, you may
+          keep records indefinitely or configure automatic pruning after 30, 90,
+          180, or 365 days. When a retention window is set, activity spans, idle
+          periods, website site labels, and daily summaries older than that
+          window are pruned locally once per day.
+        </p>
+
+        <h3 class="legal__h3">Deleting local activity data</h3>
+        <p>
+          To permanently delete all local screen-time data, delete your Vault
+          folder in Windows Explorer (and, if uninstalling, remove Screen Monk
+          via Windows Settings / Apps and delete any remaining
+          <code>Screen Monk</code> folder under <code>%APPDATA%</code> or
+          portable data directory).
+        </p>
+
+        <h3 class="legal__h3">Signing out and deleting your authentication account</h3>
+        <p>
+          In the upcoming authenticated version, you can sign out anytime via
+          <strong>Settings &rarr; Account &rarr; Sign out</strong>. Signing out
+          deletes the DPAPI-encrypted local session file and sends a best-effort
+          token revocation request to Clerk.
+        </p>
+        <p>
+          Signing out does not automatically delete your Clerk user account. To
+          request permanent deletion of your authentication account and
+          associated Clerk profile metadata:
+        </p>
+        <ul class="legal__list">
+          <li>Email <a class="legal__inline" href="mailto:srinivasajan.work@gmail.com?subject=Screen%20Monk%20Account%20Deletion%20Request">srinivasajan.work@gmail.com</a> from your account email address (or include your account email and Clerk Account ID shown in Settings) with the subject <strong>"Screen Monk Account Deletion Request"</strong>.</li>
+          <li>We will verify ownership of the request and delete your account record from Clerk within <strong>30 days</strong>.</li>
+          <li>If you signed in with Google, you may also revoke Screen Monk's access at any time in your <a class="legal__inline" href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Third-Party Connections</a> settings.</li>
+        </ul>
+        <p>
+          Deleting your authentication account removes your Clerk account record
+          and revokes future access with that session, while leaving your local
+          Vault files on your machine untouched unless you delete them yourself.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-11" aria-labelledby="legal-h-11">
+        <h2 class="legal__h2" id="legal-h-11"><span class="legal__num">11</span><span class="legal__h2-text">Security</span></h2>
+        <p>
+          We apply practical technical safeguards to protect both local and
+          authentication data:
+        </p>
+        <ul class="legal__list">
+          <li>OAuth 2.0 Authorization Code flow with PKCE (<code>S256</code>), CSRF <code>state</code> verification, and issuer checks on callbacks.</li>
+          <li>Local credential storage encrypted via Windows DPAPI (Electron <code>safeStorage</code>), never written in plaintext.</li>
+          <li>Content Security Policy (CSP) headers and meta policies on both the desktop renderer and website.</li>
+          <li>Corrupt-file recovery for local configuration and SQLite databases, plus single-instance locking.</li>
+        </ul>
+        <p>
+          No software or storage method is completely immune to compromise. You
+          remain responsible for securing your Windows user account, device
+          access, and Vault backups.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-12" aria-labelledby="legal-h-12">
+        <h2 class="legal__h2" id="legal-h-12"><span class="legal__num">12</span><span class="legal__h2-text">Children's Privacy</span></h2>
+        <p>
+          Screen Monk is a general-purpose desktop utility and is not directed
+          to children under 13 (or the applicable age of digital consent in your
+          jurisdiction). We do not knowingly collect personal account data from
+          children under 13. If you believe a child has created an account
+          without parental consent, contact us at
+          <a class="legal__inline" href="mailto:srinivasajan.work@gmail.com">srinivasajan.work@gmail.com</a>
+          and we will delete the account record within 30 days.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-13" aria-labelledby="legal-h-13">
+        <h2 class="legal__h2" id="legal-h-13"><span class="legal__num">13</span><span class="legal__h2-text">Changes to This Privacy Policy</span></h2>
+        <p>
+          We may update this Privacy Policy as Screen Monk evolves, such as
+          when the upcoming authenticated release ships or when third-party
+          integrations or legal requirements change. The effective date at the
+          top of this page indicates the latest revision. Continued use of
+          Screen Monk after an update takes effect constitutes acceptance of
+          the revised policy.
+        </p>
+      </section>
+
+      <section class="legal__section" id="section-14" aria-labelledby="legal-h-14">
+        <h2 class="legal__h2" id="legal-h-14"><span class="legal__num">14</span><span class="legal__h2-text">Contact</span></h2>
+        <p>
+          Questions, privacy inquiries, or account deletion requests may be sent
+          directly to the Creator:
+        </p>
+        <div class="legal__contact">
+          <p class="legal__contact-label">Write to</p>
+          <p class="legal__contact-line">
+            <a class="legal__inline" href="mailto:srinivasajan.work@gmail.com">srinivasajan.work@gmail.com</a>
+          </p>
+        </div>
+        <p class="legal__signoff">
+          Screen Monk is an independent software project by Srinivas Jangiti.
+        </p>
+        <p class="legal__sign">
+          <span aria-hidden="true">&mdash;</span>
+          Screen Monk
+        </p>
+      </section>
+
+    </article>
+
+    <footer class="legal__foot">
+      <p>
+        <a class="legal__inline" href="/">← back to Screen Monk</a>
+        &nbsp;&middot;&nbsp;
+        <a class="legal__inline" href="/terms">Terms of Service</a>
+      </p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
