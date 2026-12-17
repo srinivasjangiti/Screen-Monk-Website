@@ -12,56 +12,37 @@ no build step, no framework, no dependencies. Vanilla HTML, CSS, and JS.
 
 ## Run it
 
-Just open `index.html` in a browser. That's the whole arrangement.
+Visit the [live product website](https://screenmonkwebsite.vercel.app), or run the static site locally from the repository root:
 
-```
-# option 1 — double-click index.html (file://)
-# option 2 — serve it, so download links to ../ resolve cleanly:
-cd ..             # from inside Website/
+```bash
+git clone https://github.com/srinivasjangiti/Screen-Monk-Website.git
+cd Screen-Monk-Website
 python -m http.server 8765
-# visit http://localhost:8765/Website/
+# Open http://localhost:8765/
 ```
 
-> When served from **inside** `Website/`, the download CTA points at
-> `../the final exe file/…`, which a local file server may refuse to traverse
-> (`..` blocked). That's a server sandbox setting, not a bug. Serve from the
-> **project root** (as above) or deploy both folders together — the relative
-> path resolves correctly in real hosting and from `file://`.
+The download button opens the [official Microsoft Store listing](https://apps.microsoft.com/detail/9p0zb405dsfr?hl=en-GB&gl=IN). No local installer or application source is required. See the [public product and engineering showcase](https://github.com/srinivasjangiti/Screen-Monk-Showcase).
 
 ---
 
 ## Structure
 
-```
-Website/
-├── index.html          # The seven scenes + persistent atmosphere layers + UI
+```text
+├── index.html          # Seven scenes and atmosphere layers
+├── privacy.html        # Public privacy policy
+├── terms.html          # Public terms of service
 ├── css/
-│   └── style.css       # Cold design system; amber scoped to scene 7 only
+│   └── style.css
 ├── js/
-│   ├── snow.js         # Two-layer canvas snowfall; melts away on the warm section
-│   ├── scene.js        # Scroll master: parallax, cross-dissolve, reveals, warmth
-│   ├── audio.js        # Background music (MP3): play/pause + autoplay fallback
-│   ├── focus.js        # The Bowl's 25-min focus veil + countdown (Esc to return)
-│   ├── vault.js        # The privacy counter (stays zero; pulses to feel alive)
-│   ├── download.js     # Microsoft Store routing + platform messaging
-│   └── main.js         # Boot sequence, preloader, reduced-motion, a11y (music lives in audio.js)
-└── Images/
-    ├── 1.jpg  →  I    · The Peak       (hero — the watcher on the mountain)
-    ├── 2.jpg  →  II   · The Descent    (arrival without friction)
-    ├── 3.jpg  →  III  · The Watcher    (quiet tracking; he notices, never judges)
-    ├── 4.jpg  →  IV   · The Tablets    (hours written in snow; the dashboard)
-    ├── 5.jpg  →  V    · The Bowl       (focus mode — strike to begin)
-    ├── 6.jpg  →  VI   · The Vault      (privacy — nothing leaves the cave)
-    └── 7.jpg  →  VII  · The Return     (the only warmth — download CTA)
-├── privacy.html        # Public Privacy Policy (/privacy)
-├── terms.html          # Public Terms of Service (/terms)
-└── js/
-    ├── snow.js         # Two-layer canvas snowfall; melts away on the warm section
-    ├── scene.js        # Scroll master: parallax, cross-dissolve, reveals, warmth
-    ├── focus.js        # The Bowl's 25-min focus veil + countdown (Esc to return)
-    ├── vault.js        # The privacy counter (stays zero; pulses to feel alive)
-    ├── download.js     # Microsoft Store routing + platform messaging
-    └── main.js         # Boot sequence, preloader, reduced-motion, a11y
+│   ├── snow.js         # Two-layer canvas snowfall
+│   ├── scene.js        # Scroll, parallax and cross-dissolve
+│   ├── audio.js        # Music controls and autoplay fallback
+│   ├── focus.js        # Focus-session timer
+│   ├── vault.js        # Privacy visualization
+│   ├── download.js     # Microsoft Store routing
+│   └── main.js         # Boot sequence and accessibility
+└── Images/             # Seven scene images
+```
 
 ---
 
@@ -143,8 +124,8 @@ smoothness. It writes one screenshot per scene next to the test file.
 #    override with SCREEN_MONK_TEST_PORT if you use a different one)
 python -m http.server 8765 --bind 127.0.0.1   # from the project root
 
-# 2. in another shell, from the project root:
-node Website/test/pw-final2.cjs
+# 2. in another shell, from the repository root:
+node test/pw-final2.cjs
 ```
 
 Exits `0` on success, `1` on assertion failure, `2` on a thrown error.
