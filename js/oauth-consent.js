@@ -202,16 +202,26 @@
     elements: {
       cardBox: {
         boxShadow: "none",
-        width: "100%"
+        width: "100%",
+        maxWidth: "100%"
       },
       card: {
         backgroundColor: "#0a0f1a",
         border: "1px solid rgba(201, 214, 227, 0.14)",
-        boxShadow: "none"
+        boxShadow: "none",
+        padding: "1.35rem 1.4rem",
+        gap: "0.9rem"
+      },
+      header: {
+        gap: "0.25rem"
+      },
+      logoGroup: {
+        marginBottom: "0.55rem"
       },
       footer: {
         background: "#080c15",
-        borderTop: "1px solid rgba(201, 214, 227, 0.08)"
+        borderTop: "1px solid rgba(201, 214, 227, 0.08)",
+        padding: "0.75rem 1.25rem"
       },
       formButtonPrimary: {
         backgroundColor: "#eaf1f8",
@@ -395,7 +405,7 @@
     if (titleEl) titleEl.textContent = "Authorize Screen Monk";
     if (ledeEl) {
       ledeEl.textContent =
-        "Confirm the account you want to use with the Screen Monk Windows app. Your screen-time data stays strictly local on your device.";
+        "Confirm which account unlocks Screen Monk for Windows.";
     }
 
     renderSelectedAccount(clerk);
@@ -440,10 +450,10 @@
     }
     if (ledeEl) {
       ledeEl.textContent = isSignUpMode
-        ? "Create an account with Google or email to authorize Screen Monk on Windows."
+        ? "Create a Google or email account to unlock Screen Monk."
         : forceSelectAccount
-          ? "Choose or sign in with another Google or email account to continue authorization."
-          : "Sign in with Google or email to authorize Screen Monk on Windows.";
+          ? "Choose or sign in with another Google or email account."
+          : "Sign in with Google or email to unlock Screen Monk.";
     }
 
     if (signinMountEl) {

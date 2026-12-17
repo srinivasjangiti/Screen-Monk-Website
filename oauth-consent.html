@@ -35,7 +35,7 @@
     base-uri 'self';
     object-src 'none';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Permissions-Policy" content="
+  <meta name="Permissions-Policy" content="
     camera=(),
     microphone=(),
     geolocation=(),
@@ -60,75 +60,94 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=3.0.6" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.7" />
 </head>
 <body data-cold class="consent-page">
-
-  <a class="legal-back" href="/" aria-label="Back to Screen Monk">← Screen Monk</a>
 
   <main class="consent" id="consentMain" aria-labelledby="consentTitle">
     <div class="consent__panel">
 
-      <header class="consent__head">
-        <svg class="consent__mark" viewBox="0 0 48 48" fill="none" stroke="#c9d6e3" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">
-          <path d="M24 6 C 30 16, 34 22, 34 30 a10 10 0 0 1 -20 0 C 14 22, 18 16, 24 6 Z" opacity="0.88" />
-          <circle cx="24" cy="30" r="2.4" fill="#c9d6e3" stroke="none" />
-        </svg>
-        <p class="consent__eyebrow">Screen Monk &middot; Desktop Authorization</p>
-        <h1 class="consent__title" id="consentTitle">Authorize Screen Monk</h1>
-        <p class="consent__lede" id="consentLede">
-          Confirm the account you want to use with the Screen Monk Windows app. Your screen-time data stays strictly local on your device.
-        </p>
-      </header>
-
-      <div class="consent__status" id="consentLoading" role="status" aria-live="polite">
-        <span class="consent__spinner" aria-hidden="true"></span>
-        <span>Preparing authorization&hellip;</span>
+      <div class="consent__topbar">
+        <a class="consent__back" href="/" aria-label="Back to Screen Monk">← Screen Monk</a>
+        <p class="consent__tech">OAuth 2.0 PKCE (S256) &middot; Desktop handoff</p>
       </div>
 
-      <div class="consent__error" id="consentError" role="alert" hidden></div>
+      <div class="consent__grid">
 
-      <!-- Currently selected account bar + "Use another account" -->
-      <section class="consent__account" id="consentAccount" aria-label="Selected account" hidden>
-        <div class="consent__account-label-row">
-          <span class="consent__account-eyebrow">Currently selected account</span>
-          <span class="consent__account-provider" id="accountProvider" hidden></span>
+        <!-- Left column: identity, account selection & local-only disclosure -->
+        <div class="consent__col consent__col--account">
+          <header class="consent__head">
+            <div class="consent__brand-row">
+              <svg class="consent__mark" viewBox="0 0 48 48" fill="none" stroke="#c9d6e3" stroke-width="1.35" stroke-linecap="round" aria-hidden="true">
+                <path d="M24 6 C 30 16, 34 22, 34 30 a10 10 0 0 1 -20 0 C 14 22, 18 16, 24 6 Z" opacity="0.88" />
+                <circle cx="24" cy="30" r="2.4" fill="#c9d6e3" stroke="none" />
+              </svg>
+              <p class="consent__eyebrow">Desktop Authorization</p>
+            </div>
+            <h1 class="consent__title" id="consentTitle">Authorize Screen Monk</h1>
+            <p class="consent__lede" id="consentLede">
+              Confirm which account unlocks Screen Monk for Windows.
+            </p>
+          </header>
+
+          <!-- Currently selected account bar + "Use another account" -->
+          <section class="consent__account" id="consentAccount" aria-label="Selected account" hidden>
+            <div class="consent__account-label-row">
+              <span class="consent__account-eyebrow">Selected account</span>
+              <span class="consent__account-provider" id="accountProvider" hidden></span>
+            </div>
+
+            <div class="consent__account-card">
+              <div class="consent__avatar-wrap" aria-hidden="true">
+                <img class="consent__avatar" id="accountAvatar" alt="" hidden />
+                <span class="consent__avatar-fallback" id="accountInitials">SM</span>
+              </div>
+              <div class="consent__account-meta">
+                <p class="consent__account-name" id="accountName"></p>
+                <p class="consent__account-email" id="accountEmail"></p>
+              </div>
+            </div>
+
+            <div class="consent__switcher" id="accountSwitcher" hidden>
+              <p class="consent__switcher-label">Other signed-in accounts</p>
+              <div class="consent__switcher-list" id="accountSwitcherList"></div>
+            </div>
+
+            <div class="consent__account-actions">
+              <button type="button" class="consent__switch-btn" id="useAnotherAccountBtn">
+                Use another account
+              </button>
+              <p class="consent__switch-hint">
+                Signs out here to pick a different Google or email account.
+              </p>
+            </div>
+          </section>
+
+          <ul class="consent__disclosure" aria-label="Security and privacy disclosures">
+            <li>Screen-time and Vault activity stay strictly local on your machine.</li>
+            <li>Returns an authorization code to the app via <code>screenmonk://auth/callback</code>.</li>
+          </ul>
         </div>
 
-        <div class="consent__account-card">
-          <div class="consent__avatar-wrap" aria-hidden="true">
-            <img class="consent__avatar" id="accountAvatar" alt="" hidden />
-            <span class="consent__avatar-fallback" id="accountInitials">SM</span>
+        <!-- Right column: permissions & consent (or sign-in) -->
+        <div class="consent__col consent__col--consent">
+          <div class="consent__status" id="consentLoading" role="status" aria-live="polite">
+            <span class="consent__spinner" aria-hidden="true"></span>
+            <span>Preparing authorization&hellip;</span>
           </div>
-          <div class="consent__account-meta">
-            <p class="consent__account-name" id="accountName"></p>
-            <p class="consent__account-email" id="accountEmail"></p>
-          </div>
+
+          <div class="consent__error" id="consentError" role="alert" hidden></div>
+
+          <!-- Official Clerk <OAuthConsent /> mount -->
+          <div class="consent__mount" id="clerk-oauth-consent" role="region" aria-label="OAuth permissions and consent" hidden></div>
+
+          <!-- Official Clerk <SignIn /> mount (shown when unauthenticated or switching accounts) -->
+          <div class="consent__mount" id="clerk-signin" role="region" aria-label="Sign in to choose an account" hidden></div>
         </div>
 
-        <div class="consent__switcher" id="accountSwitcher" hidden>
-          <p class="consent__switcher-label">Other signed-in accounts</p>
-          <div class="consent__switcher-list" id="accountSwitcherList"></div>
-        </div>
-
-        <div class="consent__account-actions">
-          <button type="button" class="consent__switch-btn" id="useAnotherAccountBtn">
-            Use another account
-          </button>
-          <p class="consent__switch-hint">
-            Sign out of this browser session to choose a different Google or email account.
-          </p>
-        </div>
-      </section>
-
-      <!-- Official Clerk <OAuthConsent /> mount -->
-      <div class="consent__mount" id="clerk-oauth-consent" role="region" aria-label="OAuth permissions and consent" hidden></div>
-
-      <!-- Official Clerk <SignIn /> mount (shown when unauthenticated or switching accounts) -->
-      <div class="consent__mount" id="clerk-signin" role="region" aria-label="Sign in to choose an account" hidden></div>
+      </div>
 
       <footer class="consent__foot">
-        <p class="consent__tech">OAuth 2.0 PKCE (S256) &middot; Desktop handoff</p>
         <nav class="consent__legal" aria-label="Legal">
           <a href="/privacy">Privacy Policy</a>
           <span aria-hidden="true">&middot;</span>
