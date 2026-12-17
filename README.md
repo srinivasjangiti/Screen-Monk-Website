@@ -1,12 +1,16 @@
-# Screen Monk — Website
+# Screen Monk | Product website
 
-A single, continuous, scroll-driven descent through seven cold mountain scenes,
-ending in the only warmth on the entire site: the download. Built as one soul —
-no build step, no framework, no dependencies. Vanilla HTML, CSS, and JS.
+The public website for Screen Monk, a privacy-first Windows screen-time application. The experience uses scroll-driven scenes and restrained motion to communicate the product before directing visitors to its Microsoft Store listing.
 
-> The medium is the argument. Six sections of cold and restraint exist so the
-> visitor *feels* the calm the app promises before a single feature is named.
-> Warmth appears exactly once — when the download button appears.
+[Live website](https://screenmonkwebsite.vercel.app) · [Application showcase](https://github.com/srinivasjangiti/Screen-Monk-Showcase) · [Microsoft Store](https://apps.microsoft.com/detail/9p0zb405dsfr?hl=en-GB&gl=IN)
+
+## Project highlights
+
+- **Frontend:** Static HTML, CSS and JavaScript; no frontend framework or production build step for the main site.
+- **Interaction:** Scroll-linked scene transitions, canvas snowfall, sound controls and reduced-motion considerations.
+- **Product delivery:** Store routing, privacy and terms pages, and responsive presentation.
+
+> **Scope:** Website source only; the desktop application's implementation is maintained separately. Existing visual direction and delivery links are preserved.
 
 ---
 
@@ -112,23 +116,11 @@ for Windows, while the Store link remains active and accessible.
 
 ---
 
-## Tests
+## Verification
 
-A Playwright smoke test at `test/pw-final2.cjs` exercises the preloader,
-each scene, the brand, the warm section's layout, the snow visibility /
-melt, the sound toggle, the bowl strike target, and the cross-dissolve
-smoothness. It writes one screenshot per scene next to the test file.
+This checkout contains the website and a Playwright development dependency, but the previously documented smoke-test file is not present. The current npm test script is a placeholder, so automated test success is not claimed.
 
-```bash
-# 1. serve the site (the test expects port 8765 by default;
-#    override with SCREEN_MONK_TEST_PORT if you use a different one)
-python -m http.server 8765 --bind 127.0.0.1   # from the project root
-
-# 2. in another shell, from the repository root:
-node test/pw-final2.cjs
-```
-
-Exits `0` on success, `1` on assertion failure, `2` on a thrown error.
+For a manual check, serve the site locally and verify the preloader, scene transitions, navigation, reduced-motion behavior, audio controls, keyboard access and Microsoft Store download link on desktop and mobile.
 
 ---
 
