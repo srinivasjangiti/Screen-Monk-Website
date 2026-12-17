@@ -112,8 +112,7 @@
   function validateOAuthParams() {
     if (!clientId || !redirectUri) {
       return (
-        "This authorization page must be opened from the Screen Monk desktop " +
-        "application. Missing OAuth client_id or redirect_uri."
+        "Open this page from the Screen Monk Windows app to sign in and authorize your account."
       );
     }
 
@@ -121,7 +120,7 @@
     try {
       parsedRedirect = new URL(redirectUri);
     } catch (_) {
-      return "Invalid redirect_uri parameter in authorization request.";
+      return "This authorization link is invalid. Please restart sign-in from the Screen Monk app.";
     }
 
     if (
@@ -129,19 +128,16 @@
       parsedRedirect.protocol !== "https:" &&
       !(isLocalHost && parsedRedirect.protocol === "http:")
     ) {
-      return "Unsupported redirect_uri scheme for Screen Monk authorization.";
+      return "This authorization link is not supported. Please restart sign-in from the Screen Monk app.";
     }
 
     if (responseType && responseType !== "code") {
-      return "Unsupported OAuth response_type. Expected authorization code flow.";
+      return "This authorization request is invalid. Please restart sign-in from the Screen Monk app.";
     }
 
     if (parsedRedirect.protocol === "screenmonk:") {
-      if (!state) {
-        return "Missing OAuth state parameter. Please restart sign-in from Screen Monk.";
-      }
-      if (!codeChallenge || codeChallengeMethod !== "S256") {
-        return "Missing or invalid PKCE S256 challenge. Please restart sign-in from Screen Monk.";
+      if (!state || !codeChallenge || codeChallengeMethod !== "S256") {
+        return "This authorization request is incomplete or expired. Please restart sign-in from the Screen Monk app.";
       }
     }
 
@@ -182,69 +178,95 @@
   var uiScriptUrl = clerkBase + "/npm/@clerk/ui@" + CLERK_UI_VERSION + "/dist/ui.browser.js";
   var jsScriptUrl = clerkBase + "/npm/@clerk/clerk-js@" + CLERK_JS_VERSION + "/dist/clerk.browser.js";
 
-  // -------- Clerk Appearance matching Screen Monk cold aesthetic --------
+  // -------- Clerk Appearance matching Screen Monk charcoal + warm ivory palette --------
 
   var appearance = {
     variables: {
-      colorPrimary: "#eaf1f8",
-      colorPrimaryForeground: "#05080f",
-      colorBackground: "#0a0f1a",
-      colorInput: "#05080f",
-      colorInputForeground: "#eaf1f8",
-      colorForeground: "#eaf1f8",
-      colorMutedForeground: "#96a8ba",
-      colorBorder: "rgba(201, 214, 227, 0.16)",
-      colorDanger: "#e09f9f",
-      borderRadius: "2px",
-      fontFamily: '"Jost", "Helvetica Neue", Arial, sans-serif',
+      colorPrimary: "#d4c4a8",
+      colorPrimaryForeground: "#0d0e12",
+      colorBackground: "#14161e",
+      colorInput: "#0d0e12",
+      colorInputForeground: "#f4f1ea",
+      colorForeground: "#f4f1ea",
+      colorMutedForeground: "#b8b5ac",
+      colorBorder: "rgba(236, 233, 226, 0.12)",
+      colorDanger: "#c89a98",
+      colorWarning: "#c8a370",
+      borderRadius: "10px",
+      fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
       fontSize: "14px"
     },
     elements: {
       cardBox: {
         boxShadow: "none",
         width: "100%",
-        maxWidth: "100%"
+        maxWidth: "100%",
+        backgroundColor: "transparent"
       },
       card: {
-        backgroundColor: "#0a0f1a",
-        border: "1px solid rgba(201, 214, 227, 0.14)",
+        backgroundColor: "transparent",
+        border: "none",
         boxShadow: "none",
-        padding: "1.35rem 1.4rem",
-        gap: "0.9rem"
+        padding: "0",
+        gap: "0.85rem"
       },
       header: {
-        gap: "0.25rem"
-      },
-      logoGroup: {
-        marginBottom: "0.55rem"
-      },
-      footer: {
-        background: "#080c15",
-        borderTop: "1px solid rgba(201, 214, 227, 0.08)",
-        padding: "0.75rem 1.25rem"
-      },
-      formButtonPrimary: {
-        backgroundColor: "#eaf1f8",
-        color: "#05080f",
-        fontWeight: "500",
-        letterSpacing: "0.06em",
-        textTransform: "uppercase",
-        fontSize: "12px",
-        "&:hover": { backgroundColor: "#ffffff" }
-      },
-      socialButtonsBlockButton: {
-        backgroundColor: "rgba(201, 214, 227, 0.03)",
-        border: "1px solid rgba(201, 214, 227, 0.18)",
-        color: "#eaf1f8",
-        "&:hover": {
-          backgroundColor: "rgba(201, 214, 227, 0.08)",
-          borderColor: "rgba(201, 214, 227, 0.35)"
-        }
+        gap: "0.25rem",
+        textAlign: "left"
       },
       headerTitle: {
-        fontFamily: '"Cormorant Garamond", "Times New Roman", serif',
-        fontWeight: "400",
-        fontSize: "24px"
+        fontFamily: '"Cormorant Garamond", Georgia, serif',
+        fontWeight: "500",
+        fontSize: "1.45rem",
+        color: "#f4f1ea"
+      },
+      headerSubtitle: {
+        color: "#b8b5ac",
+        fontSize: "0.86rem"
+      },
+      logoGroup: {
+        marginBottom: "0.45rem",
+        justifyContent: "flex-start"
+      },
+      listGroup: {
+        borderColor: "rgba(236, 233, 226, 0.12)",
+        borderRadius: "10px"
+      },
+      listGroupHeader: {
+        backgroundColor: "rgba(236, 233, 226, 0.03)"
+      },
+      listGroupContent: {
+        backgroundColor: "rgba(13, 14, 18, 0.45)"
+      },
+      footer: {
+        background: "transparent",
+        borderTop: "1px solid rgba(236, 233, 226, 0.08)",
+        padding: "0.65rem 0 0",
+        marginTop: "0.15rem"
+      },
+      footerActionLink: {
+        color: "#d4c4a8",
+        "&:hover": { color: "#e6d8b8" }
+      },
+      formButtonPrimary: {
+        backgroundColor: "#d4c4a8",
+        color: "#0d0e12",
+        fontWeight: "600",
+        letterSpacing: "0.02em",
+        fontSize: "0.84rem",
+        borderRadius: "10px",
+        boxShadow: "none",
+        "&:hover": { backgroundColor: "#e6d8b8" }
+      },
+      socialButtonsBlockButton: {
+        backgroundColor: "rgba(236, 233, 226, 0.04)",
+        border: "1px solid rgba(236, 233, 226, 0.16)",
+        color: "#f4f1ea",
+        borderRadius: "10px",
+        "&:hover": {
+          backgroundColor: "rgba(236, 233, 226, 0.09)",
+          borderColor: "rgba(212, 196, 168, 0.35)"
+        }
       }
     }
   };
@@ -402,10 +424,10 @@
     safeUnmountSignIn(clerk);
     if (signinMountEl) signinMountEl.hidden = true;
 
-    if (titleEl) titleEl.textContent = "Authorize Screen Monk";
+    if (titleEl) titleEl.textContent = "Authorize access";
     if (ledeEl) {
       ledeEl.textContent =
-        "Confirm which account unlocks Screen Monk for Windows.";
+        "Choose which account connects to the Windows app. Your activity data remains local on your device.";
     }
 
     renderSelectedAccount(clerk);
@@ -446,14 +468,14 @@
     var signInPathUrl = cleanUrlObj.pathname + cleanUrlObj.search;
 
     if (titleEl) {
-      titleEl.textContent = isSignUpMode ? "Create a Screen Monk account" : "Sign in to Screen Monk";
+      titleEl.textContent = isSignUpMode ? "Create your account" : "Sign in to Screen Monk";
     }
     if (ledeEl) {
       ledeEl.textContent = isSignUpMode
-        ? "Create a Google or email account to unlock Screen Monk."
+        ? "Create a Google or email account. Your activity data remains local on your device."
         : forceSelectAccount
-          ? "Choose or sign in with another Google or email account."
-          : "Sign in with Google or email to unlock Screen Monk.";
+          ? "Sign in with another Google or email account to continue."
+          : "Sign in with Google or email. Your activity data remains local on your device.";
     }
 
     if (signinMountEl) {
