@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d0e12" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="color-scheme" content="light" />
   <meta name="robots" content="noindex, nofollow" />
 
   <!--
@@ -58,87 +58,70 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=3.0.8" />
+  <link rel="stylesheet" href="css/style.css?v=3.0.9" />
 </head>
-<body data-cold class="consent-page">
+<body class="consent-page">
 
-  <main class="consent" id="consentMain" aria-labelledby="consentTitle">
-    <section class="consent__card" aria-label="Screen Monk account authorization">
-      <div class="consent__grid">
+  <main class="consent" id="consentMain" aria-label="Screen Monk authorization">
+    <div class="consent__shell">
+      <section class="consent__card" aria-labelledby="consentBrand">
 
-        <!-- Left column: brand, selected account & secondary switch action -->
-        <div class="consent__col consent__col--account">
-          <header class="consent__head">
-            <div class="consent__brand-row">
-              <img class="consent__mark" src="Logo/icon-48.png" alt="" width="28" height="28" decoding="async" />
-              <span class="consent__brand-name">Screen Monk</span>
-            </div>
-            <h1 class="consent__title" id="consentTitle">Authorize access</h1>
-            <p class="consent__lede" id="consentLede">
-              Choose which account connects to the Windows app. Your activity data remains local on your device.
-            </p>
-          </header>
+        <header class="consent__head">
+          <a class="consent__brand" id="consentBrand" href="/" aria-label="Screen Monk home">
+            <img class="consent__mark" src="Logo/icon-48.png" alt="" width="24" height="24" decoding="async" />
+            <span class="consent__brand-name">Screen Monk</span>
+          </a>
+          <nav class="consent__legal" aria-label="Legal">
+            <a href="/privacy">Privacy</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="/terms">Terms</a>
+          </nav>
+        </header>
 
-          <section class="consent__account" id="consentAccount" aria-label="Selected account" hidden>
-            <div class="consent__account-card">
+        <!-- Compact selected account identity row -->
+        <section class="consent__account" id="consentAccount" aria-label="Signed-in account" hidden>
+          <div class="consent__account-row">
+            <div class="consent__account-identity">
               <div class="consent__avatar-wrap" aria-hidden="true">
                 <img class="consent__avatar" id="accountAvatar" alt="" hidden />
                 <span class="consent__avatar-fallback" id="accountInitials">SM</span>
               </div>
               <div class="consent__account-meta">
                 <div class="consent__account-name-row">
-                  <p class="consent__account-name" id="accountName"></p>
+                  <span class="consent__account-name" id="accountName"></span>
                   <span class="consent__account-provider" id="accountProvider" hidden></span>
                 </div>
-                <p class="consent__account-email" id="accountEmail"></p>
+                <span class="consent__account-email" id="accountEmail"></span>
               </div>
             </div>
-
-            <div class="consent__switcher" id="accountSwitcher" hidden>
-              <p class="consent__switcher-label">Other signed-in accounts</p>
-              <div class="consent__switcher-list" id="accountSwitcherList"></div>
-            </div>
-
-            <div class="consent__account-actions">
-              <button type="button" class="consent__switch-btn" id="useAnotherAccountBtn">
-                Use another account
-              </button>
-              <p class="consent__switch-hint">
-                Switch to a different Google or email account.
-              </p>
-            </div>
-          </section>
-
-          <footer class="consent__foot">
-            <a class="consent__back" href="/">← Back to home</a>
-            <nav class="consent__legal" aria-label="Legal">
-              <a href="/privacy">Privacy</a>
-              <span aria-hidden="true">&middot;</span>
-              <a href="/terms">Terms</a>
-            </nav>
-          </footer>
-        </div>
-
-        <!-- Right column: permissions & consent (or sign-in) -->
-        <div class="consent__col consent__col--consent">
-          <div class="consent__status" id="consentLoading" role="status" aria-live="polite">
-            <span class="consent__spinner" aria-hidden="true"></span>
-            <span>Preparing your session&hellip;</span>
+            <button type="button" class="consent__switch-btn" id="useAnotherAccountBtn">
+              Use another account
+            </button>
           </div>
 
-          <div class="consent__error" id="consentError" role="alert" hidden></div>
+          <div class="consent__switcher" id="accountSwitcher" hidden>
+            <span class="consent__switcher-label">Switch signed-in account</span>
+            <div class="consent__switcher-list" id="accountSwitcherList"></div>
+          </div>
+        </section>
 
-          <!-- Official Clerk <OAuthConsent /> mount -->
-          <div class="consent__mount" id="clerk-oauth-consent" role="region" aria-label="Permissions and consent" hidden></div>
-
-          <!-- Official Clerk <SignIn /> mount (shown when unauthenticated or switching accounts) -->
-          <div class="consent__mount" id="clerk-signin" role="region" aria-label="Sign in to choose an account" hidden></div>
+        <div class="consent__status" id="consentLoading" role="status" aria-live="polite">
+          <span class="consent__spinner" aria-hidden="true"></span>
+          <span>Preparing authorization&hellip;</span>
         </div>
 
-      </div>
-    </section>
+        <div class="consent__error" id="consentError" role="alert" hidden></div>
+
+        <!-- Seamlessly integrated Clerk <OAuthConsent /> -->
+        <div class="consent__mount" id="clerk-oauth-consent" role="region" aria-label="Permissions and consent" hidden></div>
+
+        <!-- Seamlessly integrated Clerk <SignIn /> / <SignUp /> -->
+        <div class="consent__mount" id="clerk-signin" role="region" aria-label="Sign in" hidden></div>
+
+      </section>
+    </div>
   </main>
 
   <script src="js/oauth-consent.js" defer></script>

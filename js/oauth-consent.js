@@ -178,22 +178,22 @@
   var uiScriptUrl = clerkBase + "/npm/@clerk/ui@" + CLERK_UI_VERSION + "/dist/ui.browser.js";
   var jsScriptUrl = clerkBase + "/npm/@clerk/clerk-js@" + CLERK_JS_VERSION + "/dist/clerk.browser.js";
 
-  // -------- Clerk Appearance matching Screen Monk charcoal + warm ivory palette --------
+  // -------- Clerk Appearance seamlessly integrated into light warm-ivory card --------
 
   var appearance = {
     variables: {
-      colorPrimary: "#d4c4a8",
-      colorPrimaryForeground: "#0d0e12",
-      colorBackground: "#14161e",
-      colorInput: "#0d0e12",
-      colorInputForeground: "#f4f1ea",
-      colorForeground: "#f4f1ea",
-      colorMutedForeground: "#b8b5ac",
-      colorBorder: "rgba(236, 233, 226, 0.12)",
-      colorDanger: "#c89a98",
-      colorWarning: "#c8a370",
-      borderRadius: "10px",
-      fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif',
+      colorPrimary: "#1a1a1f",
+      colorPrimaryForeground: "#ffffff",
+      colorBackground: "#ffffff",
+      colorInput: "#ffffff",
+      colorInputForeground: "#1a1a1f",
+      colorForeground: "#1a1a1f",
+      colorMutedForeground: "#595856",
+      colorBorder: "rgba(26, 26, 31, 0.12)",
+      colorDanger: "#a04644",
+      colorWarning: "#94682b",
+      borderRadius: "8px",
+      fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
       fontSize: "14px"
     },
     elements: {
@@ -208,64 +208,77 @@
         border: "none",
         boxShadow: "none",
         padding: "0",
-        gap: "0.85rem"
+        gap: "10px"
+      },
+      logoGroup: {
+        display: "none"
       },
       header: {
-        gap: "0.25rem",
+        gap: "2px",
         textAlign: "left"
       },
       headerTitle: {
-        fontFamily: '"Cormorant Garamond", Georgia, serif',
-        fontWeight: "500",
-        fontSize: "1.45rem",
-        color: "#f4f1ea"
+        fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+        fontWeight: "600",
+        fontSize: "16.5px",
+        lineHeight: "1.25",
+        color: "#1a1a1f"
       },
       headerSubtitle: {
-        color: "#b8b5ac",
-        fontSize: "0.86rem"
-      },
-      logoGroup: {
-        marginBottom: "0.45rem",
-        justifyContent: "flex-start"
+        color: "#595856",
+        fontSize: "13px",
+        lineHeight: "1.4"
       },
       listGroup: {
-        borderColor: "rgba(236, 233, 226, 0.12)",
-        borderRadius: "10px"
+        borderColor: "rgba(26, 26, 31, 0.11)",
+        borderRadius: "8px",
+        backgroundColor: "#faf8f3"
       },
       listGroupHeader: {
-        backgroundColor: "rgba(236, 233, 226, 0.03)"
+        backgroundColor: "#f4f1ea",
+        padding: "7px 12px"
       },
       listGroupContent: {
-        backgroundColor: "rgba(13, 14, 18, 0.45)"
+        backgroundColor: "#ffffff"
+      },
+      listGroupItem: {
+        padding: "5px 12px"
+      },
+      alert: {
+        padding: "7px 10px",
+        borderRadius: "8px",
+        fontSize: "12px"
       },
       footer: {
         background: "transparent",
-        borderTop: "1px solid rgba(236, 233, 226, 0.08)",
-        padding: "0.65rem 0 0",
-        marginTop: "0.15rem"
+        borderTop: "none",
+        padding: "2px 0 0",
+        marginTop: "0"
       },
       footerActionLink: {
-        color: "#d4c4a8",
-        "&:hover": { color: "#e6d8b8" }
+        color: "#1a1a1f",
+        fontWeight: "500",
+        "&:hover": { color: "#5a4a36" }
       },
       formButtonPrimary: {
-        backgroundColor: "#d4c4a8",
-        color: "#0d0e12",
-        fontWeight: "600",
-        letterSpacing: "0.02em",
-        fontSize: "0.84rem",
-        borderRadius: "10px",
+        backgroundColor: "#1a1a1f",
+        color: "#ffffff",
+        fontWeight: "500",
+        letterSpacing: "0.01em",
+        fontSize: "13.5px",
+        minHeight: "38px",
+        borderRadius: "8px",
         boxShadow: "none",
-        "&:hover": { backgroundColor: "#e6d8b8" }
+        "&:hover": { backgroundColor: "#2e2e36" }
       },
       socialButtonsBlockButton: {
-        backgroundColor: "rgba(236, 233, 226, 0.04)",
-        border: "1px solid rgba(236, 233, 226, 0.16)",
-        color: "#f4f1ea",
-        borderRadius: "10px",
+        backgroundColor: "#ffffff",
+        border: "1px solid rgba(26, 26, 31, 0.16)",
+        color: "#1a1a1f",
+        borderRadius: "8px",
         "&:hover": {
-          backgroundColor: "rgba(236, 233, 226, 0.09)",
-          borderColor: "rgba(212, 196, 168, 0.35)"
+          backgroundColor: "#faf8f3",
+          borderColor: "rgba(26, 26, 31, 0.28)"
         }
       }
     }
@@ -424,11 +437,7 @@
     safeUnmountSignIn(clerk);
     if (signinMountEl) signinMountEl.hidden = true;
 
-    if (titleEl) titleEl.textContent = "Authorize access";
-    if (ledeEl) {
-      ledeEl.textContent =
-        "Choose which account connects to the Windows app. Your activity data remains local on your device.";
-    }
+    document.title = "Authorize Screen Monk — Screen Monk";
 
     renderSelectedAccount(clerk);
     if (accountSectionEl) accountSectionEl.hidden = false;
@@ -467,16 +476,7 @@
     var signUpPathUrl = cleanUrlObj.pathname + "?" + signUpParams.toString();
     var signInPathUrl = cleanUrlObj.pathname + cleanUrlObj.search;
 
-    if (titleEl) {
-      titleEl.textContent = isSignUpMode ? "Create your account" : "Sign in to Screen Monk";
-    }
-    if (ledeEl) {
-      ledeEl.textContent = isSignUpMode
-        ? "Create a Google or email account. Your activity data remains local on your device."
-        : forceSelectAccount
-          ? "Sign in with another Google or email account to continue."
-          : "Sign in with Google or email. Your activity data remains local on your device.";
-    }
+    document.title = isSignUpMode ? "Create account — Screen Monk" : "Sign in — Screen Monk";
 
     if (signinMountEl) {
       safeUnmountSignIn(clerk);
