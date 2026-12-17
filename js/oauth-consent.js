@@ -178,22 +178,22 @@
   var uiScriptUrl = clerkBase + "/npm/@clerk/ui@" + CLERK_UI_VERSION + "/dist/ui.browser.js";
   var jsScriptUrl = clerkBase + "/npm/@clerk/clerk-js@" + CLERK_JS_VERSION + "/dist/clerk.browser.js";
 
-  // -------- Clerk Appearance seamlessly integrated into light warm-ivory card --------
+  // -------- Clerk Appearance seamlessly integrated into Apple-inspired light card --------
 
   var appearance = {
     variables: {
-      colorPrimary: "#1a1a1f",
+      colorPrimary: "#1d1d1f",
       colorPrimaryForeground: "#ffffff",
       colorBackground: "#ffffff",
       colorInput: "#ffffff",
-      colorInputForeground: "#1a1a1f",
-      colorForeground: "#1a1a1f",
-      colorMutedForeground: "#595856",
-      colorBorder: "rgba(26, 26, 31, 0.12)",
-      colorDanger: "#a04644",
-      colorWarning: "#94682b",
-      borderRadius: "8px",
-      fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+      colorInputForeground: "#1d1d1f",
+      colorForeground: "#1d1d1f",
+      colorMutedForeground: "#6e6e73",
+      colorBorder: "rgba(0, 0, 0, 0.09)",
+      colorDanger: "#c93b3b",
+      colorWarning: "#9a6700",
+      borderRadius: "10px",
+      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Jost", "Segoe UI", system-ui, sans-serif',
       fontSize: "14px"
     },
     elements: {
@@ -214,39 +214,40 @@
         display: "none"
       },
       header: {
-        gap: "2px",
+        gap: "3px",
         textAlign: "left"
       },
       headerTitle: {
-        fontFamily: '"Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Jost", system-ui, sans-serif',
         fontWeight: "600",
-        fontSize: "16.5px",
+        fontSize: "17px",
+        letterSpacing: "-0.02em",
         lineHeight: "1.25",
-        color: "#1a1a1f"
+        color: "#1d1d1f"
       },
       headerSubtitle: {
-        color: "#595856",
+        color: "#6e6e73",
         fontSize: "13px",
         lineHeight: "1.4"
       },
       listGroup: {
-        borderColor: "rgba(26, 26, 31, 0.11)",
-        borderRadius: "8px",
-        backgroundColor: "#faf8f3"
+        borderColor: "rgba(0, 0, 0, 0.08)",
+        borderRadius: "10px",
+        backgroundColor: "#faf9f6"
       },
       listGroupHeader: {
-        backgroundColor: "#f4f1ea",
+        backgroundColor: "#f5f4f0",
         padding: "7px 12px"
       },
       listGroupContent: {
         backgroundColor: "#ffffff"
       },
       listGroupItem: {
-        padding: "5px 12px"
+        padding: "6px 12px"
       },
       alert: {
-        padding: "7px 10px",
-        borderRadius: "8px",
+        padding: "7px 11px",
+        borderRadius: "10px",
         fontSize: "12px"
       },
       footer: {
@@ -256,29 +257,29 @@
         marginTop: "0"
       },
       footerActionLink: {
-        color: "#1a1a1f",
+        color: "#0066cc",
         fontWeight: "500",
-        "&:hover": { color: "#5a4a36" }
+        "&:hover": { color: "#004499" }
       },
       formButtonPrimary: {
-        backgroundColor: "#1a1a1f",
+        backgroundColor: "#1d1d1f",
         color: "#ffffff",
         fontWeight: "500",
-        letterSpacing: "0.01em",
+        letterSpacing: "-0.01em",
         fontSize: "13.5px",
         minHeight: "38px",
-        borderRadius: "8px",
+        borderRadius: "10px",
         boxShadow: "none",
-        "&:hover": { backgroundColor: "#2e2e36" }
+        "&:hover": { backgroundColor: "#333336" }
       },
       socialButtonsBlockButton: {
         backgroundColor: "#ffffff",
-        border: "1px solid rgba(26, 26, 31, 0.16)",
-        color: "#1a1a1f",
-        borderRadius: "8px",
+        border: "1px solid rgba(0, 0, 0, 0.12)",
+        color: "#1d1d1f",
+        borderRadius: "10px",
         "&:hover": {
-          backgroundColor: "#faf8f3",
-          borderColor: "rgba(26, 26, 31, 0.28)"
+          backgroundColor: "#f5f4f0",
+          borderColor: "rgba(0, 0, 0, 0.22)"
         }
       }
     }

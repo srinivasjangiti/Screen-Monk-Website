@@ -1769,28 +1769,32 @@ body:has(.legal) {
 
 /* =========================================================
    OAUTH CONSENT PAGE — oauth-consent.html
-   Single centered authorization card (~500px wide) on a warm
-   ivory canvas with neutral white card surface, clean modern
-   sans-serif hierarchy, and seamless Clerk integration.
+   Apple-inspired single centered authorization card (~490px wide)
+   on a warm-alabaster canvas with crisp SF Pro / system sans
+   typography, delicate hairlines, and seamless Clerk integration.
    ========================================================= */
 body.consent-page {
-  --sm-canvas: #f4f1ea;
-  --sm-card: #ffffff;
-  --sm-ivory-surface: #faf8f3;
-  --sm-ink: #1a1a1f;
-  --sm-ink-dim: #595856;
-  --sm-ink-muted: #787670;
-  --sm-border: rgba(26, 26, 31, 0.09);
-  --sm-border-strong: rgba(26, 26, 31, 0.18);
-  --sm-accent-tint: rgba(90, 74, 54, 0.09);
+  --sm-canvas: #f5f4f0;
+  --sm-card: rgba(255, 255, 255, 0.94);
+  --sm-ivory-surface: #f9f8f5;
+  --sm-ink: #1d1d1f;
+  --sm-ink-dim: #6e6e73;
+  --sm-ink-muted: #86868b;
+  --sm-border: rgba(0, 0, 0, 0.08);
+  --sm-border-strong: rgba(0, 0, 0, 0.14);
+  --sm-accent-tint: rgba(90, 74, 54, 0.08);
   --sm-accent-ink: #5a4a36;
+  --sm-focus: rgba(0, 102, 204, 0.35);
 
   overflow-x: hidden;
   overflow-y: auto;
   height: auto;
-  font-family: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Jost", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
   color: var(--sm-ink);
-  background: var(--sm-canvas);
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 255, 255, 0.85) 0%, transparent 70%),
+    var(--sm-canvas);
 }
 
 .consent {
@@ -1804,18 +1808,20 @@ body.consent-page {
 
 .consent__shell {
   width: 100%;
-  max-width: 500px;
+  max-width: 492px;
 }
 
 .consent__card {
   width: 100%;
   background: var(--sm-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--sm-border);
-  border-radius: 12px;
+  border-radius: 18px;
   box-shadow:
-    0 1px 2px rgba(26, 26, 31, 0.04),
-    0 12px 32px -8px rgba(26, 26, 31, 0.08);
-  padding: 16px 22px 14px;
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 16px 40px -12px rgba(0, 0, 0, 0.09);
+  padding: 18px 22px 14px;
   display: flex;
   flex-direction: column;
   gap: 11px;
@@ -1837,30 +1843,26 @@ body.consent-page {
   text-decoration: none;
 }
 .consent__brand:focus-visible {
-  outline: 2px solid rgba(26, 26, 31, 0.3);
+  outline: 2px solid var(--sm-focus);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .consent__mark {
   width: 24px;
   height: 24px;
   border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
   display: block;
   flex-shrink: 0;
 }
 
 .consent__brand-name {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Jost", system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--sm-ink);
-}
-
-.consent__scope-note {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--sm-ink-muted);
 }
 
 /* Compact account identity row */
@@ -1876,10 +1878,10 @@ body.consent-page {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 11px;
+  padding: 9px 11px;
   background: var(--sm-ivory-surface);
   border: 1px solid var(--sm-border);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .consent__account-identity {
@@ -1895,7 +1897,7 @@ body.consent-page {
   height: 34px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--sm-border-strong);
+  border: 1px solid var(--sm-border);
   background: var(--sm-accent-tint);
   display: flex;
   align-items: center;
@@ -1914,7 +1916,7 @@ body.consent-page {
   font-size: 12px;
   font-weight: 600;
   color: var(--sm-accent-ink);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 .consent__avatar-fallback[hidden] { display: none; }
 
@@ -1934,7 +1936,8 @@ body.consent-page {
 
 .consent__account-name {
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--sm-ink);
   line-height: 1.3;
   white-space: nowrap;
@@ -1945,8 +1948,8 @@ body.consent-page {
 .consent__account-provider {
   font-size: 11px;
   font-weight: 500;
-  color: var(--sm-accent-ink);
-  background: var(--sm-accent-tint);
+  color: var(--sm-ink-dim);
+  background: rgba(0, 0, 0, 0.05);
   padding: 1px 7px;
   border-radius: 999px;
   flex-shrink: 0;
@@ -1964,24 +1967,30 @@ body.consent-page {
 }
 
 .consent__switch-btn {
-  padding: 6px 11px;
+  padding: 6px 12px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   color: var(--sm-ink);
-  background: var(--sm-card);
+  background: #ffffff;
   border: 1px solid var(--sm-border-strong);
-  border-radius: 7px;
+  border-radius: 980px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background 140ms ease, border-color 140ms ease;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
 }
-.consent__switch-btn:hover,
+.consent__switch-btn:hover {
+  background: #faf9f6;
+  border-color: rgba(0, 0, 0, 0.24);
+}
+.consent__switch-btn:active {
+  transform: scale(0.985);
+}
 .consent__switch-btn:focus-visible {
-  background: var(--sm-canvas);
-  border-color: rgba(26, 26, 31, 0.34);
-  outline: 2px solid rgba(26, 26, 31, 0.2);
-  outline-offset: 1px;
+  outline: 2px solid var(--sm-focus);
+  outline-offset: 2px;
 }
 .consent__switch-btn:disabled {
   opacity: 0.55;
@@ -2010,21 +2019,22 @@ body.consent-page {
 .consent__switcher-item {
   width: 100%;
   text-align: left;
-  padding: 7px 10px;
+  padding: 7px 11px;
   font-family: inherit;
   font-size: 12.5px;
   color: var(--sm-ink-dim);
   border: 1px solid var(--sm-border);
-  background: var(--sm-card);
-  border-radius: 7px;
+  background: #ffffff;
+  border-radius: 10px;
   transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
-.consent__switcher-item:hover,
-.consent__switcher-item:focus-visible {
+.consent__switcher-item:hover {
   background: var(--sm-ivory-surface);
   border-color: var(--sm-border-strong);
   color: var(--sm-ink);
-  outline: 2px solid rgba(26, 26, 31, 0.2);
+}
+.consent__switcher-item:focus-visible {
+  outline: 2px solid var(--sm-focus);
   outline-offset: 1px;
 }
 
@@ -2043,7 +2053,7 @@ body.consent-page {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  border: 1.5px solid rgba(26, 26, 31, 0.16);
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
   border-top-color: var(--sm-ink);
   animation: consent-spin 0.85s linear infinite;
 }
@@ -2054,10 +2064,10 @@ body.consent-page {
 
 .consent__error {
   padding: 12px 14px;
-  border: 1px solid rgba(160, 70, 68, 0.26);
-  background: rgba(160, 70, 68, 0.07);
-  color: #7d2f2d;
-  border-radius: 8px;
+  border: 1px solid rgba(201, 59, 59, 0.22);
+  background: rgba(201, 59, 59, 0.06);
+  color: #9e2727;
+  border-radius: 10px;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -2070,15 +2080,10 @@ body.consent-page {
 }
 .consent__mount[hidden] { display: none; }
 
-.consent__foot {
-  display: flex;
-  justify-content: center;
-}
-
 .consent__legal {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   font-size: 12px;
   color: var(--sm-ink-muted);
 }
@@ -2100,7 +2105,8 @@ body.consent-page {
     padding: 14px 12px 24px;
   }
   .consent__card {
-    padding: 18px 16px;
+    padding: 16px;
+    border-radius: 16px;
   }
   .consent__account-row {
     flex-direction: column;
